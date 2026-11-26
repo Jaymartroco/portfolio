@@ -353,9 +353,6 @@ button { font: inherit; color: inherit; }
 .hero_heading { line-height: 1.08; } /* a little more air than the 0.95 display style, so the highlight on line 2 clears line 1 */
 .hero_heading .text-style-italic { font-family: "Instrument Serif", Georgia, serif; letter-spacing: -0.03em; }
 .hero_bottom { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--size--48-32); }
-.hero_stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; border-top: var(--stroke--divider-width) solid var(--color-scheme-1--border); }
-.hero_stat { padding-top: var(--size--24-20); padding-right: var(--size--24-20); }
-.hero_stat-number { font-size: var(--font-sizes--h3-36-28); font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
 
 
 /* Tools marquee */
@@ -564,7 +561,6 @@ html.w-mod-js [data-split="blur-highlight"].is-in .hero_highlight::before { tran
   .nav_container { position: relative; }
   .nav_menu-button { display: inline-flex; }
   .hero_bottom { grid-template-columns: 1fr; }
-  .hero_stats { grid-template-columns: 1fr 1fr; }
   .section-header_component { grid-template-columns: 1fr; align-items: start; }
   .work_card { grid-template-columns: 1fr; gap: 0; }
   .work_content { padding: var(--size--32-24) var(--size--8) var(--size--8); }
@@ -587,7 +583,6 @@ html.w-mod-js [data-split="blur-highlight"].is-in .hero_highlight::before { tran
 }
 @media screen and (max-width: 479px) {
   .nav_logo-text { display: none; }
-  .hero_stats { grid-template-columns: 1fr 1fr; }
   .button-group .button { flex: 1 1 auto; }
 }
 
