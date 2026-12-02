@@ -58,5 +58,10 @@ window.PROJECTS = {
     name: "Cedarline Sitework",
     url: "projects/cedarline-sitework/index.html",
     video: ""
+  },
+  "halden-systems": {
+    name: "Halden Systems",
+    url: "projects/halden-systems/index.html",
+    video: ""
   }
 };
