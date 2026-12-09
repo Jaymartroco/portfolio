@@ -79,7 +79,7 @@
       if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
     });
   }
-  /* The nav stays fixed and visible at all times (no hide-on-scroll), so the gooey pill is always in view. */
+  /* The nav stays fixed and visible at all times (no hide-on-scroll). */
 
   /* Current section highlight (Webflow adds w--current for same-page anchors) */
   var links = document.querySelectorAll(".nav_link[href^='#']");
@@ -145,7 +145,10 @@
       var a = el.getAttribute("data-anim");
       // Heroes start at "top 100%" so nothing low on a short screen stays hidden
       if (a === "hero" || a === "hero-side" || el.hasAttribute("data-split")) {
-        requestAnimationFrame(function () { el.classList.add("is-in"); });
+        // rAF lets the start state paint first; the timer is a backup for tabs that skip that first frame
+        var show = function () { el.classList.add("is-in"); };
+        requestAnimationFrame(show);
+        setTimeout(show, 120);
       } else {
         io.observe(el);
       }
@@ -167,4 +170,23 @@
   if (window.SITE && SITE.linkedin) {
     document.querySelectorAll("[data-linkedin], #linkedin-link").forEach(function (a) { a.href = SITE.linkedin; });
   }
+
+  /* ---------- Theme switch: dark by default, choice saved in localStorage ----------
+     The <head> script sets data-theme before paint; this keeps the button, label and theme-color in step. */
+  var themeBtn = document.querySelector("[data-theme-toggle]");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#1b2922" : "#eef5f4");
+  }
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem("theme", next); } catch (e) { /* private mode: theme still switches */ }
+    });
+  }
+
 })();
