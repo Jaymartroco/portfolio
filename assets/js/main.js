@@ -178,7 +178,7 @@
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
     if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
-    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#1b2922" : "#eef5f4");
+    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#0b1c14" : "#eef5f4");
   }
   applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
   if (themeBtn) {
@@ -189,4 +189,90 @@
     });
   }
 
+  /* ---------- Hero: rotating projects and morphing background word ----------
+     Projects come from the work cards below, so a new card joins the rotation by itself.
+     Still when reduced motion is on; paused on hover, off screen and in a hidden tab. */
+  var panel = document.querySelector(".hero_panel");
+  var media = document.querySelector(".hero_media");
+  var mark = document.querySelector("[data-morph]");
+
+  if (mark) {
+    var words = mark.getAttribute("data-morph").split(",").map(function (w) {
+      var el = document.createElement("span");
+      el.className = "hero_watermark-word";
+      el.textContent = w.trim();
+      return el;
+    });
+    words[0].classList.add("is-active");
+    mark.replaceChildren.apply(mark, words);
+    var fitWords = function () {
+      words.forEach(function (el) {
+        el.style.removeProperty("--fit");
+        el.style.setProperty("--fit", Math.min(1, mark.clientWidth / el.offsetWidth).toFixed(3));
+      });
+    };
+    fitWords();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWords);
+    window.addEventListener("resize", fitWords);
+  }
+
+  if (panel && media && mark && !reduced) {
+    var projects = Array.prototype.map.call(document.querySelectorAll(".work_card"), function (card) {
+      var img = card.querySelector(".work_image"), title = card.querySelector("h3");
+      return img && title ? { src: img.getAttribute("src"), name: title.textContent.trim() } : null;
+    }).filter(Boolean);
+
+    var slider = function (frame) {
+      var box = frame.querySelector(".hero_slides"), label = frame.querySelector("[data-slide-name]");
+      var current = box.querySelector("img"), busy = false;
+      var at = Math.max(0, projects.findIndex(function (p) { return p.src === current.getAttribute("src"); }));
+      return function () {
+        if (busy || projects.length < 2) return;
+        busy = true;
+        var i = (at + 1) % projects.length, next = new Image();
+        next.alt = "";
+        next.className = "is-next";
+        next.src = projects[i].src;
+        // Wait for the picture, so a slow connection never slides in an empty frame
+        next.decode().then(function () {
+          box.appendChild(next);
+          next.getBoundingClientRect();
+          next.classList.remove("is-next");
+          current.classList.add("is-past");
+          setTimeout(function () { label.textContent = projects[i].name; }, 450);
+          var old = current;
+          current = next;
+          setTimeout(function () { old.remove(); busy = false; }, 1100);
+        }, function () { busy = false; });
+        at = i;
+      };
+    };
+    var nextScreen = slider(media.querySelector(".hero_screen"));
+    var nextShot = slider(media.querySelector(".hero_shot"));
+
+    var wordAt = 0;
+    var nextWord = function () {
+      mark.classList.add("is-morphing");
+      words[wordAt].classList.remove("is-active");
+      wordAt = (wordAt + 1) % words.length;
+      words[wordAt].classList.add("is-active");
+      setTimeout(function () { mark.classList.remove("is-morphing"); }, 1250);
+    };
+
+    var onScreen = true, hovering = false, beat = 0;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; }).observe(panel);
+    }
+    media.addEventListener("mouseenter", function () { hovering = true; });
+    media.addEventListener("mouseleave", function () { hovering = false; });
+    // One 2s beat: projects move on even beats, the word on odd ones, so they never compete
+    setInterval(function () {
+      if (document.hidden || !onScreen) return;
+      beat++;
+      if (beat % 2) { nextWord(); return; }
+      if (hovering) return;
+      nextScreen();
+      setTimeout(nextShot, 250);
+    }, 2000);
+  }
 })();

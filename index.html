@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/dunebright-solar.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1b2922">
+  <meta name="theme-color" content="#0b1c14">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <!-- Mirrors Webflow's w-mod-js flag, which the data-anim pre-hide keys off (guide 6.5) -->
   <script>document.documentElement.className += " w-mod-js";</script>
@@ -80,7 +80,8 @@
       <header class="section_hero" id="top">
         <div class="hero_panel">
           <div class="hero_lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <p class="hero_watermark" aria-hidden="true">Webflow</p>
+          <p class="hero_watermark" aria-hidden="true" data-morph="Webflow,Shopify,Figma,Site care,WordPress,Wix"><span class="hero_watermark-word is-active">Webflow</span></p>
+          <svg class="hero_morph-filter" width="0" height="0" aria-hidden="true" focusable="false"><filter id="word-morph"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -8"/></filter></svg>
           <div class="padding-global">
             <div class="container-large">
               <div class="hero_layout">
@@ -90,12 +91,12 @@
                 </div>
                 <div class="hero_media" data-anim="hero-side" aria-hidden="true">
                   <div class="hero_screen">
-                    <div class="hero_screen-bar"><span></span><span></span><span></span><p>Veylor Capital Partners</p></div>
-                    <img src="assets/img/veylor-capital-partners.webp" alt="" width="1440" height="900">
+                    <div class="hero_screen-bar"><span></span><span></span><span></span><p data-slide-name>Veylor Capital Partners</p></div>
+                    <div class="hero_slides"><img src="assets/img/veylor-capital-partners.webp" alt="" width="1200" height="750" fetchpriority="high"></div>
                   </div>
                   <figure class="hero_shot">
-                    <img src="assets/img/halden-systems.webp" alt="" width="800" height="600" loading="lazy">
-                    <figcaption><span>✳ Halden Systems</span><span>/Webflow build</span></figcaption>
+                    <div class="hero_slides"><img src="assets/img/halden-systems.webp" alt="" width="1200" height="750"></div>
+                    <figcaption><span>✳ <span data-slide-name>Halden Systems</span></span><span>/Webflow build</span></figcaption>
                   </figure>
                 </div>
                 <div class="hero_bottom">
