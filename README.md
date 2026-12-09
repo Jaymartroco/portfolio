@@ -13,7 +13,8 @@ Static portfolio site (plain HTML/CSS/JS, no build step) that showcases Webflow 
 index.html              Portfolio homepage
 assets/css/style.css    Styles
 assets/js/projects.js   ← Project data + video links (edit this to update the site)
-assets/js/main.js       Renders project cards and the video player
+assets/js/main.js       Fills project card buttons and the video player
+assets/js/work-index.js  Works section: filters, featured cards, numbered index, project modal
 assets/img/             Project thumbnails, favicon
 assets/videos/          Optional local walkthrough videos (.mp4)
 projects/<name>/        Webflow exports (open index.html)

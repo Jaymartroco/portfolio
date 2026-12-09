@@ -32,6 +32,8 @@ page-wrapper
     section_showcase              image marquee (showcase_component > showcase_group x2)
     section_tools                 text marquee (tools_component > tools_group x2)
     section_work                  section-header_component, work_note, work_list > work_card
+                                  (work-index.js builds the filters, featured cards and numbered index from the list)
+    section_now                   now_head, now_list > now_item (CMS: Current work, Status option field)
     section_services              section-style-light; services_list > services_card
     section_about                 about_component > about_content (sticky) + about_list > about_item
     section_skills                padding-section-large is-top-none; skills_list > skills_card
@@ -50,7 +52,7 @@ Recorded exception: `is-nav-clearance` on the hero clears the fixed nav.
 ## CMS: Projects collection
 
 Name, Slug, Category, Page count, Summary, Highlights (Rich Text list), Tags (multi-ref), Thumbnail (alt text),
-Export URL, Walkthrough video URL, Order. `work_card` binds to these; the "coming soon" label shows when
+Export URL, Walkthrough video URL, Order, Group (Option: corporate, tech, local; drives the filters). `work_card` binds to these; the "coming soon" label shows when
 Walkthrough video URL is empty (conditional visibility).
 
 ## Interactions (guide 6.5)
