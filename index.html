@@ -12,6 +12,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b1c14">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/webclip-256.png">
   <!-- Mirrors Webflow's w-mod-js flag, which the data-anim pre-hide keys off (guide 6.5) -->
   <script>document.documentElement.className += " w-mod-js";</script>
   <!-- Theme: dark by default, or the visitor's saved choice. Set before paint so there's no flash. -->
@@ -66,7 +68,7 @@
                 <a href="#contact" class="button is-small"><span class="button_text">Get in touch</span></a>
               </div>
               <button class="nav_menu-button" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open menu" data-nav-toggle>
-                <span class="nav_menu-icon" aria-hidden="true"><span class="nav_menu-line"></span><span class="nav_menu-line"></span></span>
+                <span class="nav_menu-icon" aria-hidden="true"><span class="nav_menu-line is-top"></span><span class="nav_menu-line is-bottom"></span></span>
               </button>
             </div>
           </div>
@@ -79,24 +81,25 @@
       <!-- ============ Hero ============ -->
       <header class="section_hero" id="top">
         <div class="hero_panel">
-          <div class="hero_lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="hero_lines" aria-hidden="true"><span class="hero_line"></span><span class="hero_line"></span><span class="hero_line"></span><span class="hero_line"></span><span class="hero_line"></span></div>
           <p class="hero_watermark" aria-hidden="true" data-morph="Webflow,Shopify,Figma,Site care,WordPress,Wix"><span class="hero_watermark-word is-active">Webflow</span></p>
           <svg class="hero_morph-filter" width="0" height="0" aria-hidden="true" focusable="false"><filter id="word-morph"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -8"/></filter></svg>
           <div class="padding-global">
             <div class="container-large">
-              <div class="hero_layout">
+              <div class="padding-section-small is-hero">
+              <div class="hero_component">
                 <div class="hero_top" data-anim="hero">
                   <p class="hero_lede">I build Webflow &amp; Shopify sites<br>your team can run on its own.</p>
                   <p class="hero_status"><span class="hero_status-dot" aria-hidden="true"></span>Open to full-time roles</p>
                 </div>
                 <div class="hero_media" data-anim="hero-side" aria-hidden="true">
                   <div class="hero_screen">
-                    <div class="hero_screen-bar"><span></span><span></span><span></span><p data-slide-name>Veylor Capital Partners</p></div>
-                    <div class="hero_slides"><img src="assets/img/veylor-capital-partners.webp" alt="" width="1200" height="750" fetchpriority="high"></div>
+                    <div class="hero_screen-bar"><span class="hero_screen-dot"></span><span class="hero_screen-dot"></span><span class="hero_screen-dot"></span><p class="hero_screen-title" data-slide-name>Veylor Capital Partners</p></div>
+                    <div class="hero_slides"><img class="hero_slide" src="assets/img/veylor-capital-partners.webp" alt="" width="1200" height="750" fetchpriority="high"></div>
                   </div>
                   <figure class="hero_shot">
-                    <div class="hero_slides"><img src="assets/img/halden-systems.webp" alt="" width="1200" height="750"></div>
-                    <figcaption><span>✳ <span data-slide-name>Halden Systems</span></span><span>/Webflow build</span></figcaption>
+                    <div class="hero_slides is-shot"><img class="hero_slide" src="assets/img/halden-systems.webp" alt="" width="1200" height="750"></div>
+                    <figcaption class="hero_shot-caption"><span class="hero_shot-name">✳ <span data-slide-name>Halden Systems</span></span><span class="hero_shot-type">/Webflow build</span></figcaption>
                   </figure>
                 </div>
                 <div class="hero_bottom">
@@ -106,29 +109,32 @@
                   </div>
                   <a class="hero_talk" href="#hire" data-anim="hero-side">
                     <span class="hero_talk-mark" aria-hidden="true">J</span>
-                    <span class="hero_talk-text"><span class="hero_talk-label">Hiring? Let's talk</span><strong>Jaymart</strong><span>Webflow &amp; Shopify developer</span></span>
+                    <span class="hero_talk-text"><span class="hero_talk-label">Hiring? Let's talk</span><strong class="hero_talk-name">Jaymart</strong><span>Webflow &amp; Shopify developer</span></span>
                     <span class="hero_talk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
                   </a>
                 </div>
+              </div>
               </div>
             </div>
           </div>
         </div>
         <div class="padding-global">
           <div class="container-large">
+            <div class="padding-section-medium is-bottom-none">
             <div class="hero_intro" data-anim="slide-up">
-              <p class="text-size-large">For 3+ years I've turned Figma and HTML designs into Webflow, Shopify, WordPress and Wix sites, first inside two agencies (Growmodo, then Displace) and now on my own. Clean class systems, a CMS your marketing team can edit, and a handover that doesn't need me afterwards.</p>
+              <p class="text-size-large hero_intro-text">For 3+ years I've turned Figma and HTML designs into Webflow, Shopify, WordPress and Wix sites, first inside two agencies (Growmodo, then Displace) and now on my own. Clean class systems, a CMS your marketing team can edit, and a handover that doesn't need me afterwards.</p>
               <div class="button-group">
                 <a href="#work" class="button"><span class="button_text">See the work</span><span class="button_icon is-down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
                 <a href="#offers" class="button is-secondary"><span class="button_text">Freelance offers</span></a>
               </div>
             </div>
+            <div class="spacer-medium"></div>
             <div class="brands_component" data-anim="slide-up">
               <p class="brands_label">Built in</p>
               <ul class="brands_list">
-                <li>Webflow</li><li>Shopify</li><li>WordPress</li><li>Wix</li><li>Figma</li><li>Claude Code</li>
+                <li class="brands_item">Webflow</li><li class="brands_item">Shopify</li><li class="brands_item">WordPress</li><li class="brands_item">Wix</li><li class="brands_item">Figma</li><li class="brands_item">Claude Code</li>
               </ul>
-            </div>
+            </div></div>
           </div>
         </div>
       </header>
@@ -151,7 +157,7 @@
                 <aside class="work_note" role="note" aria-labelledby="nda-title" data-anim="slide-up">
                   <h3 class="heading-style-h6" id="nda-title">About these projects (NDA)</h3>
                   <div class="work_note-content">
-                    <p class="text-size-small text-color-muted">Most of my client work is under NDA, so I can't link to the live sites. I duplicated each original project and replaced <strong>every client detail</strong> (names, logos, copy, people and data) with fictional content. The layouts, class system, CMS structure, components and interactions are the work I built. Each one also gets a <strong>build walkthrough video</strong>, and I'm happy to go through any of them live on a call.</p>
+                    <p class="text-size-small text-color-muted">Most of my client work is under NDA, so I can't link to the live sites. I duplicated each original project and replaced <strong class="text-style-strong">every client detail</strong> (names, logos, copy, people and data) with fictional content. The layouts, class system, CMS structure, components and interactions are the work I built. Each one also gets a <strong class="text-style-strong">build walkthrough video</strong>, and I'm happy to go through any of them live on a call.</p>
                   </div>
                 </aside>
                 <div class="spacer-medium"></div>
@@ -435,16 +441,16 @@
                 <!-- Shopify teaser. The demo shop is made up: nothing in it comes from the client. -->
                 <div class="shop_component" data-anim="slide-up">
                   <div class="shop_content">
-                    <p class="now_status is-active"><span class="now_dot" aria-hidden="true"></span>Shopify, theme build</p>
+                    <p class="now_status is-active"><span class="now_dot is-active" aria-hidden="true"></span>Shopify, theme build</p>
                     <div class="spacer-small"></div>
                     <h3 class="heading-style-h3">Beauty and personal-care manufacturer</h3>
                     <div class="spacer-xsmall"></div>
                     <p class="text-color-muted">A store and a B2B services site in one, built from Figma. All 22 pages exist as an HTML prototype, now in client review. The homepage, header, cart drawer and footer are already an Online Store 2.0 theme.</p>
                     <div class="spacer-small"></div>
                     <dl class="shop_facts">
-                      <div><dt>Products loaded</dt><dd>59</dd></div>
-                      <div><dt>Smart collections</dt><dd>26</dd></div>
-                      <div><dt>Metafield definitions</dt><dd>18</dd></div>
+                      <div class="shop_fact"><dt class="shop_fact-label">Products loaded</dt><dd class="shop_fact-value">59</dd></div>
+                      <div class="shop_fact"><dt class="shop_fact-label">Smart collections</dt><dd class="shop_fact-value">26</dd></div>
+                      <div class="shop_fact"><dt class="shop_fact-label">Metafield definitions</dt><dd class="shop_fact-value">18</dd></div>
                     </dl>
                     <div class="spacer-small"></div>
                     <p class="text-size-small text-color-muted">The real store stays private until launch. The tea shop here is a made-up demo of the same kind of parts: variants, live price, cart and free-shipping bar. Try it.</p>
@@ -475,21 +481,21 @@
                           <p class="shop_price" aria-live="polite" data-shop-price>$12.00</p>
                         </div>
                         <fieldset class="shop_options">
-                          <legend>Blend</legend>
-                          <label><input type="radio" name="blend" value="Mint" checked><span>Mint</span></label>
-                          <label><input type="radio" name="blend" value="Rooibos"><span>Rooibos</span></label>
-                          <label><input type="radio" name="blend" value="Earl Grey"><span>Earl Grey</span></label>
+                          <legend class="shop_legend">Blend</legend>
+                          <label class="shop_option"><input class="shop_option-input" type="radio" name="blend" value="Mint" checked><span class="shop_option-label">Mint</span></label>
+                          <label class="shop_option"><input class="shop_option-input" type="radio" name="blend" value="Rooibos"><span class="shop_option-label">Rooibos</span></label>
+                          <label class="shop_option"><input class="shop_option-input" type="radio" name="blend" value="Earl Grey"><span class="shop_option-label">Earl Grey</span></label>
                         </fieldset>
                         <fieldset class="shop_options">
-                          <legend>Size</legend>
-                          <label><input type="radio" name="size" value="50g" data-price="1200" checked><span>50g</span></label>
-                          <label><input type="radio" name="size" value="100g" data-price="2000"><span>100g</span></label>
-                          <label><input type="radio" name="size" value="250g" data-price="4200"><span>250g</span></label>
+                          <legend class="shop_legend">Size</legend>
+                          <label class="shop_option"><input class="shop_option-input" type="radio" name="size" value="50g" data-price="1200" checked><span class="shop_option-label">50g</span></label>
+                          <label class="shop_option"><input class="shop_option-input" type="radio" name="size" value="100g" data-price="2000"><span class="shop_option-label">100g</span></label>
+                          <label class="shop_option"><input class="shop_option-input" type="radio" name="size" value="250g" data-price="4200"><span class="shop_option-label">250g</span></label>
                         </fieldset>
                         <button class="button shop_add" type="submit">Add to cart</button>
                         <div class="shop_ship">
                           <p aria-live="polite" data-shop-ship>$60.00 away from free shipping</p>
-                          <div class="shop_track" aria-hidden="true"><span data-shop-fill></span></div>
+                          <div class="shop_track" aria-hidden="true"><span class="shop_fill" data-shop-fill></span></div>
                         </div>
                       </form>
                     </div>
@@ -517,42 +523,42 @@
                 </div>
                 <div class="spacer-large"></div>
                 <div class="now_head" aria-hidden="true"><span>Client</span><span>Platform</span><span>What I'm doing</span><span>Status</span></div>
-                <ul class="now_list" role="list" data-anim="stagger">
+                <ul class="now_list" role="list" data-anim="children">
                   <li class="now_item">
                     <h3 class="now_client">Quantum technology startup</h3>
                     <p class="now_platform">Webflow</p>
                     <p class="now_desc">New site from Figma with Team and Careers CMS, branded 404 and password pages. Audited at ten screen sizes with no high-severity issues left.</p>
-                    <p class="now_status is-active"><span class="now_dot" aria-hidden="true"></span>Launch prep</p>
+                    <p class="now_status is-active"><span class="now_dot is-active" aria-hidden="true"></span>Launch prep</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Safety-critical software platform</h3>
                     <p class="now_platform">Webflow</p>
                     <p class="now_desc">Product marketing site: Home, Platform, About, resources and legal pages, CMS lists, and custom motion (twinkling dot grids, frame lines, staggered reveals).</p>
-                    <p class="now_status is-active"><span class="now_dot" aria-hidden="true"></span>In build</p>
+                    <p class="now_status is-active"><span class="now_dot is-active" aria-hidden="true"></span>In build</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Dog breeder</h3>
                     <p class="now_platform">Webflow</p>
                     <p class="now_desc">Redesign across 18 pages, responsive at nine widths, with site-wide scroll reveals and several rounds of client feedback closed in BugHerd.</p>
-                    <p class="now_status is-review"><span class="now_dot" aria-hidden="true"></span>Client review</p>
+                    <p class="now_status is-review"><span class="now_dot is-review" aria-hidden="true"></span>Client review</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Solar installer</h3>
                     <p class="now_platform">Webflow</p>
                     <p class="now_desc">New lead-generation site from Figma, homepage first, with reusable FAQ, services and call-to-action components.</p>
-                    <p class="now_status is-active"><span class="now_dot" aria-hidden="true"></span>In build</p>
+                    <p class="now_status is-active"><span class="now_dot is-active" aria-hidden="true"></span>In build</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Venture capital firm</h3>
                     <p class="now_platform">Webflow</p>
                     <p class="now_desc">Rebuild of a live site with more than 400 pages. The plan keeps every URL, drops the heavy scripts and loading screen, and starts as an HTML prototype.</p>
-                    <p class="now_status is-review"><span class="now_dot" aria-hidden="true"></span>Planning</p>
+                    <p class="now_status is-review"><span class="now_dot is-review" aria-hidden="true"></span>Planning</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">SaaS growth consultancy</h3>
                     <p class="now_platform">Webflow</p>
                     <p class="now_desc">Client feedback rounds on the blog, contact page and footer: new header artwork, a contact page that fills very wide screens, and footer links that open the brand in AI assistants.</p>
-                    <p class="now_status is-review"><span class="now_dot" aria-hidden="true"></span>Client review</p>
+                    <p class="now_status is-review"><span class="now_dot is-review" aria-hidden="true"></span>Client review</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Industrial manufacturer</h3>
@@ -564,19 +570,19 @@
                     <h3 class="now_client">Mining company</h3>
                     <p class="now_platform">Webflow · live</p>
                     <p class="now_desc">Investor and careers site. Job openings now sync automatically from a job board into the CMS, so the careers page never goes stale.</p>
-                    <p class="now_status is-live"><span class="now_dot" aria-hidden="true"></span>Live, maintaining</p>
+                    <p class="now_status is-live"><span class="now_dot is-live" aria-hidden="true"></span>Live, maintaining</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Entertainment brand and museum</h3>
                     <p class="now_platform">Webflow · live</p>
                     <p class="now_desc">Two high-traffic live sites: newsletter sign-up forms (Klaviyo), an FAQ CMS, and mobile form fixes, all changed safely on staging first.</p>
-                    <p class="now_status is-live"><span class="now_dot" aria-hidden="true"></span>Live, maintaining</p>
+                    <p class="now_status is-live"><span class="now_dot is-live" aria-hidden="true"></span>Live, maintaining</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Spine surgery practice</h3>
                     <p class="now_platform">Webflow · live</p>
                     <p class="now_desc">Care for a live medical site: resources page updates, checked on staging before anything goes public.</p>
-                    <p class="now_status is-live"><span class="now_dot" aria-hidden="true"></span>Live, maintaining</p>
+                    <p class="now_status is-live"><span class="now_dot is-live" aria-hidden="true"></span>Live, maintaining</p>
                   </li>
                   <li class="now_item">
                     <h3 class="now_client">Two live company sites</h3>
@@ -596,56 +602,58 @@
         <div class="padding-global">
           <div class="container-large">
             <div class="padding-section-large">
-              <div class="section-header_component">
-                <div data-anim="slide-up">
-                  <div class="tagline">For hiring teams</div>
-                  <div class="spacer-small"></div>
-                  <h2 class="heading-style-h1">Open to full&#8209;time <span class="text-style-muted">and permanent roles</span></h2>
-                </div>
-                <p class="text-size-medium text-color-muted" data-anim="slide-up">I'm looking for a remote, full-time role as a Webflow, Shopify or front-end web developer, at an agency or on an in-house team. Here's what you'd get.</p>
-              </div>
-              <div class="spacer-large"></div>
-              <dl class="stats_list" data-anim="stagger">
-                <div class="stats_card"><dt>Years building sites</dt><dd>3+</dd></div>
-                <div class="stats_card"><dt>Agencies worked in</dt><dd>2</dd></div>
-                <div class="stats_card"><dt>Webflow builds on this page</dt><dd>10</dd></div>
-                <div class="stats_card"><dt>Claude Code kits built</dt><dd>3</dd></div>
-              </dl>
-              <div class="spacer-medium"></div>
               <div class="hire_component">
-                <div class="hire_list" data-anim="stagger">
-                  <article class="hire_card">
-                    <p class="hire_number">01</p>
-                    <h3 class="heading-style-h5">Agency-trained</h3>
-                    <p class="text-size-small text-color-muted">Nearly three years inside two agencies, Growmodo and Displace: sprints, QA lists, handovers and six client projects in a typical week.</p>
-                  </article>
-                  <article class="hire_card">
-                    <p class="hire_number">02</p>
-                    <h3 class="heading-style-h5">Sites people can run</h3>
-                    <p class="text-size-small text-color-muted">Client-First classes, variables, components and CMS set up so marketing teams can edit pages without breaking them.</p>
-                  </article>
-                  <article class="hire_card">
-                    <p class="hire_number">03</p>
-                    <h3 class="heading-style-h5">A process a team can share</h3>
-                    <p class="text-size-small text-color-muted">My build process is written down as three Claude Code kits, so the same checks run on every site, whoever builds it.</p>
-                  </article>
-                </div>
-                <aside class="hire_side" data-anim="slide-up">
-                  <figure class="about_quote">
-                    <blockquote>“Reliably meeting deadlines and delivering work that required minimal revision… I recommend him without reservation.”</blockquote>
-                    <figcaption><strong>Santiago Lobo van Wersch</strong><br>Founder &amp; Director, Displace Agency</figcaption>
-                  </figure>
-                  <dl class="hire_details">
-                    <div><dt>Roles</dt><dd>Webflow developer, Shopify developer, front-end web developer</dd></div>
-                    <div><dt>Setup</dt><dd>Full-time or permanent, remote. Contract-to-hire is fine.</dd></div>
-                    <div><dt>Hours</dt><dd>Based in UTC+8; I can overlap with European or US working hours.</dd></div>
-                    <div><dt>Team tools</dt><dd>Figma, Notion, BugHerd, Git, Google Workspace</dd></div>
-                  </dl>
-                  <div class="button-group">
-                    <a class="button" href="assets/files/jaymart-alayon-resume.pdf" target="_blank" rel="noopener"><span class="button_text">Download résumé</span><span class="button_icon is-down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
-                    <a class="button is-secondary" href="mailto:jaymartalayon@gmail.com?subject=Role%20at%20"><span class="button_text">Email me about a role</span></a>
+                <div class="section-header_component">
+                  <div data-anim="slide-up">
+                    <div class="tagline">For hiring teams</div>
+                    <div class="spacer-small"></div>
+                    <h2 class="heading-style-h1">Open to full&#8209;time <span class="text-style-muted">and permanent roles</span></h2>
                   </div>
-                </aside>
+                  <p class="text-size-medium text-color-muted" data-anim="slide-up">I'm looking for a remote, full-time role as a Webflow, Shopify or front-end web developer, at an agency or on an in-house team. Here's what you'd get.</p>
+                </div>
+                <div class="spacer-large"></div>
+                <dl class="stats_list" data-anim="stagger-grid">
+                  <div class="stats_card"><dt class="stats_label">Years building sites</dt><dd class="stats_value">3+</dd></div>
+                  <div class="stats_card"><dt class="stats_label">Agencies worked in</dt><dd class="stats_value">2</dd></div>
+                  <div class="stats_card"><dt class="stats_label">Webflow builds on this page</dt><dd class="stats_value">10</dd></div>
+                  <div class="stats_card"><dt class="stats_label">Claude Code kits built</dt><dd class="stats_value">3</dd></div>
+                </dl>
+                <div class="spacer-medium"></div>
+                <div class="hire_layout">
+                  <div class="hire_list" data-anim="children">
+                    <article class="hire_card">
+                      <p class="hire_number">01</p>
+                      <h3 class="heading-style-h5">Agency-trained</h3>
+                      <p class="text-size-small text-color-muted hire_text">Nearly three years inside two agencies, Growmodo and Displace: sprints, QA lists, handovers and six client projects in a typical week.</p>
+                    </article>
+                    <article class="hire_card">
+                      <p class="hire_number">02</p>
+                      <h3 class="heading-style-h5">Sites people can run</h3>
+                      <p class="text-size-small text-color-muted hire_text">Client-First classes, variables, components and CMS set up so marketing teams can edit pages without breaking them.</p>
+                    </article>
+                    <article class="hire_card">
+                      <p class="hire_number">03</p>
+                      <h3 class="heading-style-h5">A process a team can share</h3>
+                      <p class="text-size-small text-color-muted hire_text">My build process is written down as three Claude Code kits, so the same checks run on every site, whoever builds it.</p>
+                    </article>
+                  </div>
+                  <aside class="hire_side" data-anim="slide-up">
+                    <figure class="about_quote">
+                      <blockquote class="about_quote-text">“Reliably meeting deadlines and delivering work that required minimal revision… I recommend him without reservation.”</blockquote>
+                      <figcaption class="about_quote-source"><strong class="text-style-strong">Santiago Lobo van Wersch</strong><br>Founder &amp; Director, Displace Agency</figcaption>
+                    </figure>
+                    <dl class="hire_details">
+                      <div class="hire_detail"><dt class="hire_detail-label">Roles</dt><dd>Webflow developer, Shopify developer, front-end web developer</dd></div>
+                      <div class="hire_detail"><dt class="hire_detail-label">Setup</dt><dd>Full-time or permanent, remote. Contract-to-hire is fine.</dd></div>
+                      <div class="hire_detail"><dt class="hire_detail-label">Hours</dt><dd>Based in UTC+8; I can overlap with European or US working hours.</dd></div>
+                      <div class="hire_detail"><dt class="hire_detail-label">Team tools</dt><dd>Figma, Notion, BugHerd, Git, Google Workspace</dd></div>
+                    </dl>
+                    <div class="button-group">
+                      <a class="button" href="assets/files/jaymart-alayon-resume.pdf" target="_blank" rel="noopener"><span class="button_text">Download résumé</span><span class="button_icon is-down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+                      <a class="button is-secondary" href="mailto:jaymartalayon@gmail.com?subject=Role%20at%20"><span class="button_text">Email me about a role</span></a>
+                    </div>
+                  </aside>
+                </div>
               </div>
             </div>
           </div>
@@ -657,69 +665,71 @@
         <div class="padding-global">
           <div class="container-large">
             <div class="padding-section-large">
-              <div class="section-header_component">
-                <div data-anim="slide-up">
-                  <div class="tagline">Freelance</div>
-                  <div class="spacer-small"></div>
-                  <h2 class="heading-style-h1">Fixed&#8209;scope work, <span class="text-style-muted">fixed prices</span></h2>
+              <div class="offers_component">
+                <div class="section-header_component">
+                  <div data-anim="slide-up">
+                    <div class="tagline">Freelance</div>
+                    <div class="spacer-small"></div>
+                    <h2 class="heading-style-h1">Fixed&#8209;scope work, <span class="text-style-muted">fixed prices</span></h2>
+                  </div>
+                  <p class="text-size-medium text-color-muted" data-anim="slide-up">Each offer below has a set scope, and the price is agreed after a 15-minute call. If your project doesn't fit one of these, tell me what you need and I'll say honestly whether I'm the right person.</p>
                 </div>
-                <p class="text-size-medium text-color-muted" data-anim="slide-up">Each offer below has a set scope, and the price is agreed after a 15-minute call. If your project doesn't fit one of these, tell me what you need and I'll say honestly whether I'm the right person.</p>
-              </div>
-              <div class="spacer-large"></div>
-              <div class="offers_list" data-anim="stagger">
-                  <article class="offers_card">
-                    <div class="offers_top"><p class="offers_for">Marketing sites your team edits</p><p class="offers_price">Fixed quote</p></div>
-                    <div class="spacer-xsmall"></div>
-                    <h3 class="heading-style-h4">Design to Webflow</h3>
-                    <div class="spacer-xsmall"></div>
-                    <p class="text-color-muted">Your Figma or HTML design built as a Webflow site that your team can update without breaking the layout.</p>
-                    <div class="spacer-small"></div>
-                    <ul class="offers_includes"><li class="offers_include">Variables, classes and components set up once, so every page matches</li><li class="offers_include">CMS for blog, team, case studies or locations</li><li class="offers_include">Responsive at every Webflow breakpoint</li><li class="offers_include">Interactions and GSAP motion where the design calls for it</li><li class="offers_include">SEO setup, a full audit and launch</li><li class="offers_include">A recorded walkthrough of how to edit the site</li></ul>
-                  </article>
-                  <article class="offers_card">
-                    <div class="offers_top"><p class="offers_for">Online Store 2.0 stores</p><p class="offers_price">Fixed quote</p></div>
-                    <div class="spacer-xsmall"></div>
-                    <h3 class="heading-style-h4">Design to Shopify theme</h3>
-                    <div class="spacer-xsmall"></div>
-                    <p class="text-color-muted">Your design built as a Shopify theme your team rearranges in the theme editor, not a template with your colours on it.</p>
-                    <div class="spacer-small"></div>
-                    <ul class="offers_includes"><li class="offers_include">Every page approved as an HTML prototype before any Liquid is written</li><li class="offers_include">Sections and blocks the team can reorder and reuse</li><li class="offers_include">Products, collections and metafields loaded</li><li class="offers_include">Built on a hidden preview theme until you approve it</li><li class="offers_include">Checked through to checkout, then launched</li></ul>
-                  </article>
-                  <article class="offers_card">
-                    <div class="offers_top"><p class="offers_for">Redesigns, migrations and audits</p><p class="offers_price">Fixed quote</p></div>
-                    <div class="spacer-xsmall"></div>
-                    <h3 class="heading-style-h4">Website to Figma</h3>
-                    <div class="spacer-xsmall"></div>
-                    <p class="text-color-muted">Your live site rebuilt as an editable Figma file, so a designer can start a redesign from what exists today.</p>
-                    <div class="spacer-small"></div>
-                    <ul class="offers_includes"><li class="offers_include">Works from a link: Webflow, WordPress, Shopify or any live site</li><li class="offers_include">Variables, text styles and components</li><li class="offers_include">Desktop and mobile frames for every page</li><li class="offers_include">Hidden states and every link checked against the live site</li><li class="offers_include">Delivered so far: a 39-page and a 21-page site</li></ul>
-                  </article>
-                  <article class="offers_card">
-                    <div class="offers_top"><p class="offers_for">Live Webflow and Shopify sites</p><p class="offers_price">Fixed quote</p></div>
-                    <div class="spacer-xsmall"></div>
-                    <h3 class="heading-style-h4">Site care</h3>
-                    <div class="spacer-xsmall"></div>
-                    <p class="text-color-muted">Ongoing changes to a live site, made carefully so nothing breaks for the people using it.</p>
-                    <div class="spacer-small"></div>
-                    <ul class="offers_includes"><li class="offers_include">Changes made on staging first, then published</li><li class="offers_include">New pages, sections and CMS items</li><li class="offers_include">Forms, integrations and tracking kept working</li><li class="offers_include">Fixes found by you or by me, logged and closed</li></ul>
-                  </article>
-                  <article class="offers_card is-wide">
-                    <div>
-                      <p class="offers_for">For agencies and studios</p>
+                <div class="spacer-large"></div>
+                <div class="offers_list" data-anim="children">
+                    <article class="offers_card">
+                      <div class="offers_top"><p class="offers_for">Marketing sites your team edits</p><p class="offers_price">Fixed quote</p></div>
                       <div class="spacer-xsmall"></div>
-                      <h3 class="heading-style-h4">White-label builds</h3>
+                      <h3 class="heading-style-h4">Design to Webflow</h3>
                       <div class="spacer-xsmall"></div>
-                      <p class="text-color-muted">I build your Webflow sites and Shopify themes under your name. You keep the client relationship; I work in your tools, to your QA list, and I don't contact your clients unless you ask me to.</p>
-                    </div>
-                    <ul class="offers_includes"><li class="offers_include">Nearly three years inside agencies (Growmodo, then Displace), so I know the handover drill</li><li class="offers_include">NDA as standard; your client never sees my name</li><li class="offers_include">Hours that overlap with European mornings and US evenings</li><li class="offers_include">The same kits on every build, so quality doesn't depend on the week</li></ul>
-                  </article>
+                      <p class="text-color-card-muted">Your Figma or HTML design built as a Webflow site that your team can update without breaking the layout.</p>
+                      <div class="spacer-small"></div>
+                      <ul class="offers_includes"><li class="offers_include">Variables, classes and components set up once, so every page matches</li><li class="offers_include">CMS for blog, team, case studies or locations</li><li class="offers_include">Responsive at every Webflow breakpoint</li><li class="offers_include">Interactions and GSAP motion where the design calls for it</li><li class="offers_include">SEO setup, a full audit and launch</li><li class="offers_include">A recorded walkthrough of how to edit the site</li></ul>
+                    </article>
+                    <article class="offers_card">
+                      <div class="offers_top"><p class="offers_for">Online Store 2.0 stores</p><p class="offers_price">Fixed quote</p></div>
+                      <div class="spacer-xsmall"></div>
+                      <h3 class="heading-style-h4">Design to Shopify theme</h3>
+                      <div class="spacer-xsmall"></div>
+                      <p class="text-color-card-muted">Your design built as a Shopify theme your team rearranges in the theme editor, not a template with your colours on it.</p>
+                      <div class="spacer-small"></div>
+                      <ul class="offers_includes"><li class="offers_include">Every page approved as an HTML prototype before any Liquid is written</li><li class="offers_include">Sections and blocks the team can reorder and reuse</li><li class="offers_include">Products, collections and metafields loaded</li><li class="offers_include">Built on a hidden preview theme until you approve it</li><li class="offers_include">Checked through to checkout, then launched</li></ul>
+                    </article>
+                    <article class="offers_card">
+                      <div class="offers_top"><p class="offers_for">Redesigns, migrations and audits</p><p class="offers_price">Fixed quote</p></div>
+                      <div class="spacer-xsmall"></div>
+                      <h3 class="heading-style-h4">Website to Figma</h3>
+                      <div class="spacer-xsmall"></div>
+                      <p class="text-color-card-muted">Your live site rebuilt as an editable Figma file, so a designer can start a redesign from what exists today.</p>
+                      <div class="spacer-small"></div>
+                      <ul class="offers_includes"><li class="offers_include">Works from a link: Webflow, WordPress, Shopify or any live site</li><li class="offers_include">Variables, text styles and components</li><li class="offers_include">Desktop and mobile frames for every page</li><li class="offers_include">Hidden states and every link checked against the live site</li><li class="offers_include">Delivered so far: a 39-page and a 21-page site</li></ul>
+                    </article>
+                    <article class="offers_card">
+                      <div class="offers_top"><p class="offers_for">Live Webflow and Shopify sites</p><p class="offers_price">Fixed quote</p></div>
+                      <div class="spacer-xsmall"></div>
+                      <h3 class="heading-style-h4">Site care</h3>
+                      <div class="spacer-xsmall"></div>
+                      <p class="text-color-card-muted">Ongoing changes to a live site, made carefully so nothing breaks for the people using it.</p>
+                      <div class="spacer-small"></div>
+                      <ul class="offers_includes"><li class="offers_include">Changes made on staging first, then published</li><li class="offers_include">New pages, sections and CMS items</li><li class="offers_include">Forms, integrations and tracking kept working</li><li class="offers_include">Fixes found by you or by me, logged and closed</li></ul>
+                    </article>
+                    <article class="offers_card is-wide">
+                      <div>
+                        <p class="offers_for is-on-accent">For agencies and studios</p>
+                        <div class="spacer-xsmall"></div>
+                        <h3 class="heading-style-h4">White-label builds</h3>
+                        <div class="spacer-xsmall"></div>
+                        <p class="text-color-on-accent">I build your Webflow sites and Shopify themes under your name. You keep the client relationship; I work in your tools, to your QA list, and I don't contact your clients unless you ask me to.</p>
+                      </div>
+                      <ul class="offers_includes"><li class="offers_include is-on-accent">Nearly three years inside agencies (Growmodo, then Displace), so I know the handover drill</li><li class="offers_include is-on-accent">NDA as standard; your client never sees my name</li><li class="offers_include is-on-accent">Hours that overlap with European mornings and US evenings</li><li class="offers_include is-on-accent">The same kits on every build, so quality doesn't depend on the week</li></ul>
+                    </article>
+                </div>
+                <div class="spacer-medium"></div>
+                <dl class="offers_terms" data-anim="slide-up">
+                  <div class="offers_term"><dt class="offers_term-label">Fixed price</dt><dd class="offers_term-text">Agreed before work starts. No hourly surprises.</dd></div>
+                  <div class="offers_term"><dt class="offers_term-label">You own it</dt><dd class="offers_term-text">Site, design files and code are yours at handover.</dd></div>
+                  <div class="offers_term"><dt class="offers_term-label">Honest fit</dt><dd class="offers_term-text">If I'm not the right developer for it, I'll tell you on the call.</dd></div>
+                </dl>
               </div>
-              <div class="spacer-medium"></div>
-              <dl class="offers_terms" data-anim="slide-up">
-                <div class="offers_term"><dt>Fixed price</dt><dd>Agreed before work starts. No hourly surprises.</dd></div>
-                <div class="offers_term"><dt>You own it</dt><dd>Site, design files and code are yours at handover.</dd></div>
-                <div class="offers_term"><dt>Honest fit</dt><dd>If I'm not the right developer for it, I'll tell you on the call.</dd></div>
-              </dl>
             </div>
           </div>
         </div>
@@ -730,57 +740,59 @@
         <div class="padding-global">
           <div class="container-large">
             <div class="padding-section-large">
-              <div class="section-header_component">
-                <div data-anim="slide-up">
-                  <div class="tagline">My process, packaged</div>
-                  <div class="spacer-small"></div>
-                  <h2 class="heading-style-h1">Three Claude Code kits <span class="text-style-muted">I use on every build</span></h2>
-                </div>
-                <p class="text-size-medium text-color-muted" data-anim="slide-up">Each kit is a folder of rules, skills and scripts that Claude Code follows, so every site is built, checked and handed over the same way. They do the repetitive work; I make the decisions and check the result.</p>
-              </div>
-              <div class="spacer-large"></div>
-              <div class="kits_list" data-anim="stagger">
-                  <div class="kits_card"><p class="kits_number">Kit 01</p><div class="spacer-xsmall"></div><h3 class="heading-style-h4">Design to Webflow</h3><div class="spacer-xsmall"></div><p class="text-size-small text-color-muted">Takes a Figma file or HTML to a finished Webflow site: variables, components, CMS, responsive layouts, interactions, SEO, audit and launch. On existing sites it learns how the site is built first, then changes it in the same style, on staging only.</p><div class="spacer-medium"></div><ul class="chip_list"><li class="chip_item">Figma</li><li class="chip_item">HTML</li><li class="chip_item">Webflow MCP</li><li class="chip_item">Client-First</li><li class="chip_item">Staging only</li></ul></div>
-                  <div class="kits_card"><p class="kits_number">Kit 02</p><div class="spacer-xsmall"></div><h3 class="heading-style-h4">Design to Shopify</h3><div class="spacer-xsmall"></div><p class="text-size-small text-color-muted">Takes a Figma file or HTML to an Online Store 2.0 theme. Every page is built as an HTML prototype and checked at nine widths; only approved pages become Liquid sections on a hidden preview theme.</p><div class="spacer-medium"></div><ul class="chip_list"><li class="chip_item">Figma</li><li class="chip_item">HTML</li><li class="chip_item">Shopify CLI</li><li class="chip_item">Liquid</li><li class="chip_item">Review gate</li></ul></div>
-                  <div class="kits_card"><p class="kits_number">Kit 03</p><div class="spacer-xsmall"></div><h3 class="heading-style-h4">Any website to Figma</h3><div class="spacer-xsmall"></div><p class="text-size-small text-color-muted">Rebuilds a published website as an editable Figma file with variables, text styles, components and desktop and mobile frames. A link is enough, and it checks hidden content and every link against the live page.</p><div class="spacer-medium"></div><ul class="chip_list"><li class="chip_item">Figma MCP</li><li class="chip_item">Any live site</li><li class="chip_item">Variables</li><li class="chip_item">Components</li><li class="chip_item">Link checks</li></ul></div>
-              </div>
-              <div class="spacer-medium"></div>
-              <div class="craft_component" data-anim="slide-up">
-                <h3 class="heading-style-h3">I built websites by hand for 3+ years before I used AI.</h3>
-                <div class="craft_points">
-                  <p><strong>I don't depend on it.</strong> I can plan, build and fix a site without Claude. That's how I know when its work is wrong.</p>
-                  <p><strong>It makes me faster.</strong> Claude takes the repetitive work. I guide each step and check the result before you see it.</p>
-                  <p><strong>I keep the kits current.</strong> I update them with what each project teaches me, and as the platforms and web trends change.</p>
-                </div>
-              </div>
-              <div class="spacer-large"></div>
-              <!-- Kit walkthrough: steps come from KITS in main.js; hidden without JavaScript -->
-              <div class="run_component" data-run hidden>
-                <div class="run_top">
-                  <div>
-                    <h3 class="heading-style-h4">How a run works</h3>
-                    <p class="text-size-small text-color-muted">Pick a kit and walk through it, one step at a time.</p>
+              <div class="kits_component">
+                <div class="section-header_component">
+                  <div data-anim="slide-up">
+                    <div class="tagline">My process, packaged</div>
+                    <div class="spacer-small"></div>
+                    <h2 class="heading-style-h1">Three Claude Code kits <span class="text-style-muted">I use on every build</span></h2>
                   </div>
-                  <div class="shop_tabs" role="group" aria-label="Choose a kit" data-run-kits></div>
+                  <p class="text-size-medium text-color-muted" data-anim="slide-up">Each kit is a folder of rules, skills and scripts that Claude Code follows, so every site is built, checked and handed over the same way. They do the repetitive work; I make the decisions and check the result.</p>
                 </div>
-                <div class="run_body">
-                  <ol class="run_steps" role="list" data-run-steps></ol>
-                  <div class="run_panel">
-                    <div aria-live="polite">
-                      <p class="run_command" data-run-command></p>
-                      <div class="spacer-medium"></div>
-                      <dl class="run_roles">
-                        <div><dt>Claude Code does</dt><dd data-run-claude></dd></div>
-                        <div class="run_me"><dt>I do</dt><dd data-run-me></dd></div>
-                      </dl>
-                      <p class="run_gate" data-run-gate>Stops here until I say yes</p>
+                <div class="spacer-large"></div>
+                <div class="kits_list" data-anim="stagger-grid">
+                    <div class="kits_card"><p class="kits_number">Kit 01</p><div class="spacer-xsmall"></div><h3 class="heading-style-h4">Design to Webflow</h3><div class="spacer-xsmall"></div><p class="text-size-small text-color-muted">Takes a Figma file or HTML to a finished Webflow site: variables, components, CMS, responsive layouts, interactions, SEO, audit and launch. On existing sites it learns how the site is built first, then changes it in the same style, on staging only.</p><div class="spacer-medium"></div><ul class="chip_list is-bottom"><li class="chip_item">Figma</li><li class="chip_item">HTML</li><li class="chip_item">Webflow MCP</li><li class="chip_item">Client-First</li><li class="chip_item">Staging only</li></ul></div>
+                    <div class="kits_card is-divided"><p class="kits_number">Kit 02</p><div class="spacer-xsmall"></div><h3 class="heading-style-h4">Design to Shopify</h3><div class="spacer-xsmall"></div><p class="text-size-small text-color-muted">Takes a Figma file or HTML to an Online Store 2.0 theme. Every page is built as an HTML prototype and checked at nine widths; only approved pages become Liquid sections on a hidden preview theme.</p><div class="spacer-medium"></div><ul class="chip_list is-bottom"><li class="chip_item">Figma</li><li class="chip_item">HTML</li><li class="chip_item">Shopify CLI</li><li class="chip_item">Liquid</li><li class="chip_item">Review gate</li></ul></div>
+                    <div class="kits_card is-divided"><p class="kits_number">Kit 03</p><div class="spacer-xsmall"></div><h3 class="heading-style-h4">Any website to Figma</h3><div class="spacer-xsmall"></div><p class="text-size-small text-color-muted">Rebuilds a published website as an editable Figma file with variables, text styles, components and desktop and mobile frames. A link is enough, and it checks hidden content and every link against the live page.</p><div class="spacer-medium"></div><ul class="chip_list is-bottom"><li class="chip_item">Figma MCP</li><li class="chip_item">Any live site</li><li class="chip_item">Variables</li><li class="chip_item">Components</li><li class="chip_item">Link checks</li></ul></div>
+                </div>
+                <div class="spacer-medium"></div>
+                <div class="craft_component" data-anim="slide-up">
+                  <h3 class="heading-style-h3">I built websites by hand for 3+ years before I used AI.</h3>
+                  <div class="craft_points">
+                    <p><strong class="text-style-strong">I don't depend on it.</strong> I can plan, build and fix a site without Claude. That's how I know when its work is wrong.</p>
+                    <p><strong class="text-style-strong">It makes me faster.</strong> Claude takes the repetitive work. I guide each step and check the result before you see it.</p>
+                    <p><strong class="text-style-strong">I keep the kits current.</strong> I update them with what each project teaches me, and as the platforms and web trends change.</p>
+                  </div>
+                </div>
+                <div class="spacer-large"></div>
+                <!-- Kit walkthrough: steps come from KITS in main.js; hidden without JavaScript -->
+                <div class="run_component" data-run hidden>
+                  <div class="run_top">
+                    <div>
+                      <h3 class="heading-style-h4">How a run works</h3>
+                      <p class="text-size-small text-color-muted">Pick a kit and walk through it, one step at a time.</p>
                     </div>
-                    <button class="button is-secondary run_next" type="button" data-run-next>Next step</button>
+                    <div class="shop_tabs" role="group" aria-label="Choose a kit" data-run-kits></div>
+                  </div>
+                  <div class="run_body">
+                    <ol class="run_steps" role="list" data-run-steps></ol>
+                    <div class="run_panel">
+                      <div aria-live="polite">
+                        <p class="run_command" data-run-command></p>
+                        <div class="spacer-medium"></div>
+                        <dl class="run_roles">
+                          <div><dt class="run_role-label">Claude Code does</dt><dd class="run_role-text" data-run-claude></dd></div>
+                          <div class="run_me"><dt class="run_role-label">I do</dt><dd class="run_role-text" data-run-me></dd></div>
+                        </dl>
+                        <p class="run_gate" data-run-gate>Stops here until I say yes</p>
+                      </div>
+                      <button class="button is-secondary run_next" type="button" data-run-next>Next step</button>
+                    </div>
                   </div>
                 </div>
+                <div class="spacer-medium"></div>
+                <p class="text-size-small text-color-muted" data-anim="slide-up">Want to see one run? I'll show you a kit working on a real build during a call.</p>
               </div>
-              <div class="spacer-medium"></div>
-              <p class="text-size-small text-color-muted" data-anim="slide-up">Want to see one run? I'll show you a kit working on a real build during a call.</p>
             </div>
           </div>
         </div>
@@ -801,48 +813,48 @@
                   <p class="text-size-medium text-color-muted" data-anim="slide-up">The same stages whether the site is in WordPress, Webflow, Wix or Shopify, with Claude Code doing the repetitive work. Faster builds, without cutting corners.</p>
                 </div>
                 <div class="spacer-xlarge"></div>
-                <ol class="services_list" data-anim="stagger">
+                <ol class="services_list" data-anim="children">
                   <li class="services_card">
                     <div class="services_card-top"><span class="services_star" aria-hidden="true">✳</span><span class="services_number">01</span></div>
-                    <div class="spacer-large"></div>
+                    <div class="spacer-large is-grow"></div>
                     <h3 class="heading-style-h5">Setup &amp; tokens</h3>
                     <div class="spacer-xxsmall"></div>
-                    <p class="text-size-small text-color-muted">Kickoff, design review and global colours, fonts and spacing set up once, so every page stays consistent.</p>
+                    <p class="text-size-small text-color-card-muted">Kickoff, design review and global colours, fonts and spacing set up once, so every page stays consistent.</p>
                   </li>
                   <li class="services_card">
                     <div class="services_card-top"><span class="services_star" aria-hidden="true">✳</span><span class="services_number">02</span></div>
-                    <div class="spacer-large"></div>
+                    <div class="spacer-large is-grow"></div>
                     <h3 class="heading-style-h5">Build</h3>
                     <div class="spacer-xxsmall"></div>
-                    <p class="text-size-small text-color-muted">Pixel-accurate pages built from reusable templates and components, so pages that share a layout go up fast.</p>
+                    <p class="text-size-small text-color-card-muted">Pixel-accurate pages built from reusable templates and components, so pages that share a layout go up fast.</p>
                   </li>
                   <li class="services_card">
                     <div class="services_card-top"><span class="services_star" aria-hidden="true">✳</span><span class="services_number">03</span></div>
-                    <div class="spacer-large"></div>
+                    <div class="spacer-large is-grow"></div>
                     <h3 class="heading-style-h5">Responsive</h3>
                     <div class="spacer-xxsmall"></div>
-                    <p class="text-size-small text-color-muted">Every breakpoint designed for, not patched. Fluid sizes, layout-only overrides, tested on real devices.</p>
+                    <p class="text-size-small text-color-card-muted">Every breakpoint designed for, not patched. Fluid sizes, layout-only overrides, tested on real devices.</p>
                   </li>
                   <li class="services_card">
                     <div class="services_card-top"><span class="services_star" aria-hidden="true">✳</span><span class="services_number">04</span></div>
-                    <div class="spacer-large"></div>
+                    <div class="spacer-large is-grow"></div>
                     <h3 class="heading-style-h5">Content &amp; forms</h3>
                     <div class="spacer-xxsmall"></div>
-                    <p class="text-size-small text-color-muted">Content clients can update themselves (blogs, case studies, location pages, FAQs), plus forms and integrations connected and tested.</p>
+                    <p class="text-size-small text-color-card-muted">Content clients can update themselves (blogs, case studies, location pages, FAQs), plus forms and integrations connected and tested.</p>
                   </li>
                   <li class="services_card">
                     <div class="services_card-top"><span class="services_star" aria-hidden="true">✳</span><span class="services_number">05</span></div>
-                    <div class="spacer-large"></div>
+                    <div class="spacer-large is-grow"></div>
                     <h3 class="heading-style-h5">Interactions</h3>
                     <div class="spacer-xxsmall"></div>
-                    <p class="text-size-small text-color-muted">Native platform animations and GSAP (ScrollTrigger, SplitText), plus Lottie, Three.js and Canvas when the brand calls for it.</p>
+                    <p class="text-size-small text-color-card-muted">Native platform animations and GSAP (ScrollTrigger, SplitText), plus Lottie, Three.js and Canvas when the brand calls for it.</p>
                   </li>
                   <li class="services_card">
                     <div class="services_card-top"><span class="services_star" aria-hidden="true">✳</span><span class="services_number">06</span></div>
-                    <div class="spacer-large"></div>
+                    <div class="spacer-large is-grow"></div>
                     <h3 class="heading-style-h5">SEO, QA &amp; launch</h3>
                     <div class="spacer-xxsmall"></div>
-                    <p class="text-size-small text-color-muted">Heading structure, meta titles, Open Graph, JSON-LD, alt text, image optimisation and page speed, then a full audit and visual QA before launch.</p>
+                    <p class="text-size-small text-color-card-muted">Heading structure, meta titles, Open Graph, JSON-LD, alt text, image optimisation and page speed, then a full audit and visual QA before launch.</p>
                   </li>
                 </ol>
               </div>
@@ -870,7 +882,7 @@
                 </div>
                 <div class="about_list">
                   <article class="about_item" data-anim="slide-up">
-                    <div class="about_item-meta"><p class="text-size-small text-style-mono">Mar 2026 – Present</p><p class="text-size-small text-color-muted">Remote</p></div>
+                    <div class="about_item-meta"><p class="text-size-small about_item-date">Mar 2026 – Present</p><p class="text-size-small text-color-muted">Remote</p></div>
                     <div>
                       <h3 class="heading-style-h4">Freelance Web Developer</h3>
                       <div class="spacer-tiny"></div>
@@ -888,7 +900,7 @@
                     </div>
                   </article>
                   <article class="about_item" data-anim="slide-up">
-                    <div class="about_item-meta"><p class="text-size-small text-style-mono">May 2025 – Feb 2026</p><p class="text-size-small text-color-muted">Miami, US (Remote)</p></div>
+                    <div class="about_item-meta"><p class="text-size-small about_item-date">May 2025 – Feb 2026</p><p class="text-size-small text-color-muted">Miami, US (Remote)</p></div>
                     <div>
                       <h3 class="heading-style-h4">Displace Agency</h3>
                       <div class="spacer-tiny"></div>
@@ -903,7 +915,7 @@
                     </div>
                   </article>
                   <article class="about_item" data-anim="slide-up">
-                    <div class="about_item-meta"><p class="text-size-small text-style-mono">Mar 2023 – Apr 2025</p><p class="text-size-small text-color-muted">Germany (Remote)</p></div>
+                    <div class="about_item-meta"><p class="text-size-small about_item-date">Mar 2023 – Apr 2025</p><p class="text-size-small text-color-muted">Germany (Remote)</p></div>
                     <div>
                       <h3 class="heading-style-h4">Growmodo GmbH</h3>
                       <div class="spacer-tiny"></div>
@@ -918,7 +930,7 @@
                     </div>
                   </article>
                   <article class="about_item" data-anim="slide-up">
-                    <div class="about_item-meta"><p class="text-size-small text-style-mono">Dec 2019</p><p class="text-size-small text-color-muted">Philippines</p></div>
+                    <div class="about_item-meta"><p class="text-size-small about_item-date">Dec 2019</p><p class="text-size-small text-color-muted">Philippines</p></div>
                     <div>
                       <h3 class="heading-style-h4">Polytechnic University of the Philippines</h3>
                       <div class="spacer-tiny"></div>
@@ -947,13 +959,13 @@
                   <p class="text-size-medium text-color-muted" data-anim="slide-up">Comfortable on any major website platform, with the front-end, motion and SEO depth to take a site from design file to launch on my own.</p>
                 </div>
                 <div class="spacer-xlarge"></div>
-                <div class="skills_list" data-anim="stagger">
-                  <div class="skills_card"><h3 class="heading-style-h6">Platforms</h3><div class="spacer-small"></div><ul class="chip_list"><li class="chip_item">WordPress</li><li class="chip_item">Elementor</li><li class="chip_item">Bricks</li><li class="chip_item">Divi</li><li class="chip_item">Avada</li><li class="chip_item">Webflow</li><li class="chip_item">Wix (Velo)</li><li class="chip_item">Shopify (Smootify)</li></ul></div>
-                  <div class="skills_card"><h3 class="heading-style-h6">Webflow</h3><div class="spacer-small"></div><ul class="chip_list"><li class="chip_item">CMS architecture</li><li class="chip_item">Client-First</li><li class="chip_item">Relume</li><li class="chip_item">Finsweet Attributes</li><li class="chip_item">Variables</li><li class="chip_item">Components &amp; props</li><li class="chip_item">Interactions</li></ul></div>
-                  <div class="skills_card"><h3 class="heading-style-h6">Front-end</h3><div class="spacer-small"></div><ul class="chip_list"><li class="chip_item">HTML</li><li class="chip_item">CSS</li><li class="chip_item">JavaScript</li><li class="chip_item">jQuery</li><li class="chip_item">PHP</li><li class="chip_item">Responsive</li><li class="chip_item">Cross-browser</li></ul></div>
-                  <div class="skills_card"><h3 class="heading-style-h6">Motion</h3><div class="spacer-small"></div><ul class="chip_list"><li class="chip_item">GSAP ScrollTrigger</li><li class="chip_item">SplitText</li><li class="chip_item">Lottie</li><li class="chip_item">Three.js</li><li class="chip_item">Canvas 2D</li><li class="chip_item">Animated SVG</li></ul></div>
-                  <div class="skills_card"><h3 class="heading-style-h6">SEO &amp; performance</h3><div class="spacer-small"></div><ul class="chip_list"><li class="chip_item">Technical SEO</li><li class="chip_item">JSON-LD</li><li class="chip_item">Open Graph</li><li class="chip_item">Accessibility</li><li class="chip_item">Image optimisation</li><li class="chip_item">Google Analytics</li></ul></div>
-                  <div class="skills_card"><h3 class="heading-style-h6">AI &amp; tools</h3><div class="spacer-small"></div><ul class="chip_list"><li class="chip_item">Claude Code skills &amp; kits</li><li class="chip_item">Webflow MCP</li><li class="chip_item">Figma MCP</li><li class="chip_item">Figma</li><li class="chip_item">PowerShell</li><li class="chip_item">Python</li><li class="chip_item">Node.js</li><li class="chip_item">Zapier</li><li class="chip_item">BugHerd</li><li class="chip_item">Git</li></ul></div>
+                <div class="skills_list" data-anim="children">
+                  <div class="skills_card"><h3 class="heading-style-h6">Platforms</h3><ul class="chip_list"><li class="chip_item">WordPress</li><li class="chip_item">Elementor</li><li class="chip_item">Bricks</li><li class="chip_item">Divi</li><li class="chip_item">Avada</li><li class="chip_item">Webflow</li><li class="chip_item">Wix (Velo)</li><li class="chip_item">Shopify (Smootify)</li></ul></div>
+                  <div class="skills_card"><h3 class="heading-style-h6">Webflow</h3><ul class="chip_list"><li class="chip_item">CMS architecture</li><li class="chip_item">Client-First</li><li class="chip_item">Relume</li><li class="chip_item">Finsweet Attributes</li><li class="chip_item">Variables</li><li class="chip_item">Components &amp; props</li><li class="chip_item">Interactions</li></ul></div>
+                  <div class="skills_card"><h3 class="heading-style-h6">Front-end</h3><ul class="chip_list"><li class="chip_item">HTML</li><li class="chip_item">CSS</li><li class="chip_item">JavaScript</li><li class="chip_item">jQuery</li><li class="chip_item">PHP</li><li class="chip_item">Responsive</li><li class="chip_item">Cross-browser</li></ul></div>
+                  <div class="skills_card"><h3 class="heading-style-h6">Motion</h3><ul class="chip_list"><li class="chip_item">GSAP ScrollTrigger</li><li class="chip_item">SplitText</li><li class="chip_item">Lottie</li><li class="chip_item">Three.js</li><li class="chip_item">Canvas 2D</li><li class="chip_item">Animated SVG</li></ul></div>
+                  <div class="skills_card"><h3 class="heading-style-h6">SEO &amp; performance</h3><ul class="chip_list"><li class="chip_item">Technical SEO</li><li class="chip_item">JSON-LD</li><li class="chip_item">Open Graph</li><li class="chip_item">Accessibility</li><li class="chip_item">Image optimisation</li><li class="chip_item">Google Analytics</li></ul></div>
+                  <div class="skills_card"><h3 class="heading-style-h6">AI &amp; tools</h3><ul class="chip_list"><li class="chip_item">Claude Code skills &amp; kits</li><li class="chip_item">Webflow MCP</li><li class="chip_item">Figma MCP</li><li class="chip_item">Figma</li><li class="chip_item">PowerShell</li><li class="chip_item">Python</li><li class="chip_item">Node.js</li><li class="chip_item">Zapier</li><li class="chip_item">BugHerd</li><li class="chip_item">Git</li></ul></div>
                 </div>
               </div>
             </div>
@@ -966,23 +978,25 @@
         <div class="padding-global">
           <div class="container-large">
             <div class="padding-section-large is-bottom-reduced">
-              <div class="section-header_component">
-                <div data-anim="slide-up">
-                  <div class="tagline">Contact</div>
-                  <div class="spacer-small"></div>
-                  <h2 class="heading-style-display">Hiring, or have <span class="text-style-muted">a site to build?</span></h2>
+              <div class="cta_component">
+                <div class="section-header_component is-stacked">
+                  <div data-anim="slide-up">
+                    <div class="tagline">Contact</div>
+                    <div class="spacer-small"></div>
+                    <h2 class="heading-style-display">Hiring, or have <span class="text-style-muted">a site to build?</span></h2>
+                  </div>
                 </div>
-              </div>
-              <div class="spacer-large"></div>
-              <div class="cta_component" data-anim="slide-up">
-                <div>
-                  <p class="text-size-large text-color-muted max-width-medium">Send me the role, the design or a few lines about the project. I reply within one working day (Philippine time).</p>
-                  <div class="spacer-medium"></div>
-                  <a class="cta_email" href="mailto:jaymartalayon@gmail.com">jaymartalayon@gmail.com</a>
-                </div>
-                <div class="button-group">
-                  <a class="button is-secondary" href="https://www.linkedin.com/in/jaymartroco/" target="_blank" rel="noopener" data-linkedin><span class="button_text">LinkedIn</span></a>
-                  <a class="button is-secondary" href="assets/files/jaymart-alayon-resume.pdf" target="_blank" rel="noopener"><span class="button_text">Résumé (PDF)</span></a>
+                <div class="spacer-large"></div>
+                <div class="cta_layout" data-anim="slide-up">
+                  <div>
+                    <p class="text-size-large text-color-muted max-width-medium">Send me the role, the design or a few lines about the project. I reply within one working day (Philippine time).</p>
+                    <div class="spacer-medium"></div>
+                    <a class="cta_email" href="mailto:jaymartalayon@gmail.com">jaymartalayon@gmail.com</a>
+                  </div>
+                  <div class="button-group">
+                    <a class="button is-secondary" href="https://www.linkedin.com/in/jaymartroco/" target="_blank" rel="noopener" data-linkedin><span class="button_text">LinkedIn</span></a>
+                    <a class="button is-secondary" href="assets/files/jaymart-alayon-resume.pdf" target="_blank" rel="noopener"><span class="button_text">Résumé (PDF)</span></a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -995,7 +1009,7 @@
     <footer class="footer_component">
       <div class="padding-global">
         <div class="container-large">
-          <div class="padding-section-medium is-bottom-reduced">
+          <div class="padding-section-medium is-footer">
             <div class="footer_top">
               <div class="footer_brand">
                 <p class="heading-style-h6">Jaymart</p>

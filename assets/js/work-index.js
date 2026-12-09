@@ -85,7 +85,7 @@
   var preview = document.createElement("div");
   preview.className = "work_preview";
   preview.setAttribute("aria-hidden", "true");
-  preview.innerHTML = '<img alt="" src="">';
+  preview.innerHTML = '<img class="work_preview-image" alt="" src="">';
   var previewImg = preview.querySelector("img");
 
   ui.appendChild(toolbar);
@@ -103,13 +103,12 @@
     b.setAttribute("data-open", d.id);
     b.setAttribute("aria-label", "Open project details: " + d.title);
     b.innerHTML =
-      '<span class="feature_card-media"><img src="' + d.img + '" alt="" loading="lazy" width="1200" height="750">' +
-        '<span class="feature_card-tag">[ ' + d.number + " / Featured ]</span><span class=\"frame_corners\"></span></span>" +
+      '<span class="feature_card-media"><img class="feature_card-image" src="' + d.img + '" alt="" loading="lazy" width="1200" height="750"></span>' +
       '<span class="feature_card-body">' +
         '<span class="feature_card-meta"><span>' + d.sector + '</span><span class="feature_card-number">' + d.number + "/</span></span>" +
         '<span class="feature_card-title">' + d.title + "</span>" +
         '<span class="feature_card-desc">' + d.desc + "</span>" +
-        '<span class="feature_card-foot"><span class="text-size-small text-style-mono text-color-muted">' + (d.pages || "") + " · Webflow</span>" +
+        '<span class="feature_card-foot"><span class="text-size-small text-color-muted">' + (d.pages || "") + " · Webflow</span>" +
         '<span class="work_go">' + arrow + "</span></span>" +
       "</span>";
     return b;
@@ -125,7 +124,7 @@
     b.setAttribute("data-img", d.img);
     b.setAttribute("aria-label", "Open project details: " + d.title + ", " + d.sector + (d.pages ? ", " + d.pages : ""));
     b.innerHTML =
-      '<span class="work_row-thumb"><img src="' + d.img + '" alt="" loading="lazy"></span>' +
+      '<span class="work_row-thumb"><img class="work_row-image" src="' + d.img + '" alt="" loading="lazy"></span>' +
       '<span class="work_row-number">' + d.number + "/</span>" +
       '<span class="work_row-title">' + d.title + "</span>" +
       '<span class="work_row-sector">' + d.sector + "</span>" +

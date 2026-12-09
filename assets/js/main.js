@@ -93,65 +93,58 @@
     links.forEach(function (l) { var t = document.querySelector(l.getAttribute("href")); if (t) spy.observe(t); });
   }
 
-  /* ---------- Split text: wrap each word for a masked reveal (guide 6.6) ---------- */
-  document.querySelectorAll("[data-split]").forEach(function (el) {
-    var i = 0;
-    (function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-        if (child.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var w = document.createElement("span"); w.className = "split_word";
-            var inner = document.createElement("span"); inner.className = "split_inner";
-            inner.style.setProperty("--i", i++); inner.textContent = part;
-            w.appendChild(inner); frag.appendChild(w);
-          });
-          node.replaceChild(frag, child);
-        } else if (child.nodeType === 1) {
-          walk(child);
-        }
-      });
-    })(el);
-    el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
-  });
-
   /* ---------- Site-wide reveals: data-anim (guide 6.5) ----------
-     Webflow does this with one site-scoped Interaction per data-anim value.
-     Here an IntersectionObserver adds .is-in once (one-shot). */
-  document.querySelectorAll('[data-anim="stagger"]').forEach(function (parent) {
-    var n = 0;
-    Array.prototype.forEach.call(parent.children, function (c) {
-      if (!/spacer/.test(c.className)) c.style.setProperty("--i", n++);
+     Webflow does this with one site-wide Interaction per data-anim value, so this block
+     isn't carried over. Values match the kit: 40px, 1.5s expo.out, start line at 75%.
+       hero, hero-side   play on load
+       slide-up, card    the tagged element
+       children          each direct child, as it enters
+       stagger-grid      all children together, 0.1s apart (5 steps at most) */
+  var isSpacer = function (el) { return /spacer/.test(el.className); };
+  var childrenOf = function (el) { return Array.prototype.filter.call(el.children, function (c) { return !isSpacer(c); }); };
+  var heroDelay = { hero: 0, "hero-side": 0.15 };
+  var groups = []; // { trigger, items }
+  document.querySelectorAll("[data-anim]").forEach(function (el) {
+    var type = el.getAttribute("data-anim");
+    if (type === "children") childrenOf(el).forEach(function (c) { groups.push({ trigger: c, items: [c] }); });
+    else if (type === "stagger-grid") groups.push({ trigger: el, items: childrenOf(el) });
+    else groups.push({ trigger: el, items: [el], onLoad: type in heroDelay, delay: heroDelay[type] });
+  });
+  var reveal = function (g) {
+    g.items.forEach(function (el, n) {
+      var delay = g.delay || Math.min(n, 5) * 0.1;
+      el.style.setProperty("--anim-delay", delay + "s");
+      el.classList.add("is-in");
+      // Hand the element back to its own hover styles once it has settled
+      setTimeout(function () { el.classList.add("is-revealed"); }, reduced ? 0 : 1600 + delay * 1000);
     });
-  });
-  var heroDelay = { hero: 0.15, "hero-side": 0.3 };
-  var targets = document.querySelectorAll("[data-anim], [data-split]");
-  targets.forEach(function (el) {
-    var d = heroDelay[el.getAttribute("data-anim")];
-    if (d) el.style.setProperty("--anim-delay", d + "s");
-  });
-
+  };
   if (reduced || !("IntersectionObserver" in window)) {
-    targets.forEach(function (el) { el.classList.add("is-in"); });
+    groups.forEach(reveal);
   } else {
+    var waiting = groups.filter(function (g) { return !g.onLoad; });
+    var play = function (g) {
+      var i = waiting.indexOf(g);
+      if (i < 0) return;
+      waiting.splice(i, 1);
+      io.unobserve(g.trigger);
+      reveal(g);
+    };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+        if (en.isIntersecting) waiting.filter(function (g) { return g.trigger === en.target; }).forEach(play);
       });
-    }, { rootMargin: "0px 0px -15% 0px" });
-    targets.forEach(function (el) {
-      var a = el.getAttribute("data-anim");
-      // Heroes start at "top 100%" so nothing low on a short screen stays hidden
-      if (a === "hero" || a === "hero-side" || el.hasAttribute("data-split")) {
-        // rAF lets the start state paint first; the timer is a backup for tabs that skip that first frame
-        var show = function () { el.classList.add("is-in"); };
-        requestAnimationFrame(show);
-        setTimeout(show, 120);
-      } else {
-        io.observe(el);
-      }
+    }, { rootMargin: "0px 0px -25% 0px" });
+    waiting.forEach(function (g) { io.observe(g.trigger); });
+    // The last items on the page can't reach the 75% line: show them at the very bottom
+    window.addEventListener("scroll", function () {
+      if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) waiting.slice().forEach(play);
+    }, { passive: true });
+    // rAF lets the start state paint first; the timer is a backup for tabs that skip that first frame
+    groups.filter(function (g) { return g.onLoad; }).forEach(function (g) {
+      var done = false, show = function () { if (!done) { done = true; reveal(g); } };
+      requestAnimationFrame(show);
+      setTimeout(show, 120);
     });
   }
   root.classList.add("anim-ready");
@@ -231,7 +224,7 @@
         busy = true;
         var i = (at + 1) % projects.length, next = new Image();
         next.alt = "";
-        next.className = "is-next";
+        next.className = "hero_slide is-next";
         next.src = projects[i].src;
         // Wait for the picture, so a slow connection never slides in an empty frame
         next.decode().then(function () {
