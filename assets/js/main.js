@@ -275,4 +275,135 @@
       setTimeout(nextShot, 250);
     }, 2000);
   }
+
+  // Shopify teaser: a made-up product with variants, cart count and free-shipping bar
+  var shop = document.querySelector("[data-shop]");
+  if (shop) {
+    var GOAL = 6000, total = 0, count = 0;
+    var form = shop.querySelector("[data-shop-form]");
+    var shopMedia = shop.querySelector("[data-shop-media]");
+    var usd = function (cents) { return "$" + (cents / 100).toFixed(2); };
+    var picked = function (name) { return form.querySelector('input[name="' + name + '"]:checked'); };
+    var price = function () { return +picked("size").getAttribute("data-price"); };
+    var pick = function () {
+      shopMedia.setAttribute("data-blend", picked("blend").value);
+      shopMedia.setAttribute("data-size", picked("size").value);
+      shop.querySelector("[data-shop-price]").textContent = usd(price());
+    };
+    form.addEventListener("change", pick);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      total += price();
+      count++;
+      shop.querySelector("[data-shop-count]").textContent = count;
+      shop.querySelector("[data-shop-ship]").textContent = total < GOAL ? usd(GOAL - total) + " away from free shipping" : "Free shipping unlocked";
+      shop.querySelector("[data-shop-fill]").style.transform = "scaleX(" + Math.min(total / GOAL, 1) + ")";
+    });
+    pick();
+
+    var tabs = Array.prototype.slice.call(shop.querySelectorAll("[role=tab]"));
+    var openTab = function (tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    };
+    tabs.forEach(function (tab, n) {
+      tab.addEventListener("click", function () { openTab(tab); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var other = tabs[(n + 1) % tabs.length];
+        openTab(other);
+        other.focus();
+      });
+    });
+  }
+
+  // Kit walkthrough. Each step: name, command, what Claude Code does, what I do, stops for approval
+  var run = document.querySelector("[data-run]");
+  if (run) {
+    var FIGMA = "/webflow-to-figma";
+    var KITS = [
+      { name: "Webflow", steps: [
+        ["Start", "/01-webflow-start", "Checks the connections, reads what the new site already contains and sets up the project notes.", "Say if it's a new build or an existing site, and share the design."],
+        ["Plan", "/02-webflow-plan", "Reads every page of the design once, then lists the repeated sections, sizes, colours, components and CMS.", "Read the plan and change what I'd do differently.", 1],
+        ["Build", "/03-webflow-build", "Builds the component library first, then the desktop pages from it, and compares each one with the design.", "Look at every page on staging."],
+        ["CMS", "/04-webflow-cms", "Creates the collections, template pages and lists, then tests adding, editing and hiding an item.", "Check it makes sense for the person who'll edit it."],
+        ["Responsive", "/05-webflow-responsive", "Fits every page to tablet and mobile with no sideways scroll and working menus.", "Try it on a real phone."],
+        ["Motion", "/06-webflow-interactions", "Adds hovers, scroll reveals, tabs and accordions, with a calm version for people who turn motion off.", "Judge the timing. That part is taste."],
+        ["SEO", "/07-webflow-seo", "Drafts titles, descriptions, share images and structured data, and plans redirects from the old site.", "Edit the wording, then let it apply them.", 1],
+        ["Audit", "/08-webflow-audit", "Checks staging against one checklist and writes a report, worst problems first. It changes nothing.", "Choose what gets fixed.", 1],
+        ["Launch", "/09-webflow-launch", "Goes through redirects, sitemap, 404 page, analytics and leftover test data.", "Give the go-ahead. It never publishes to a live domain on its own.", 1]
+      ] },
+      { name: "Shopify", steps: [
+        ["Start", "/01-shopify-start", "Checks the store and the tools, then sets up the project notes and prototype folders.", "Say if it's a new build or an existing store, and sign in myself."],
+        ["Plan", "/02-shopify-plan", "Matches each design page to a Shopify template and plans sections, theme settings, products and metafields.", "Read the plan and change what I'd do differently.", 1],
+        ["Prototype", "/03-shopify-html", "Builds each page in plain HTML with sample products, real states like sold out, and checks at nine widths.", "Click through it like a shopper would."],
+        ["Review", "/04-shopify-review", "Checks each page against the design and reports what's off. No page becomes theme code without approval.", "Approve pages one by one, or send them back.", 1],
+        ["Theme", "/05-shopify-theme", "Turns approved pages into Online Store 2.0 sections and puts them on a hidden preview theme.", "Compare the preview with the prototype."],
+        ["Store data", "/06-shopify-store", "Loads products, collections, menus, pages and metafields. Orders, customers and payments stay untouched.", "Check the data against the client's files."],
+        ["SEO", "/07-shopify-seo", "Drafts titles, descriptions and structured data, and maps the old store's links to the new ones.", "Edit the wording, then let it apply them.", 1],
+        ["Audit", "/08-shopify-audit", "Tests the shopping flow up to checkout, the theme editor, speed and accessibility, then writes a report.", "Choose what gets fixed.", 1],
+        ["Launch", "/09-shopify-launch", "Goes through the last checks and lists what only the owner can do, like payments and the domain.", "Give the go-ahead. It never publishes a theme on its own.", 1]
+      ] },
+      { name: "Figma", steps: [
+        ["Capture", FIGMA + " <link>", "Opens the published site at desktop and mobile sizes and reads its real text, sizes, colours and images.", "Paste the link."],
+        ["Hidden parts", FIGMA, "Finds the sliders, menus, tabs, accordions and popups, so nothing is left out.", "Decide how embeds and missing fonts are handled."],
+        ["Build", FIGMA, "Makes a new Figma file with variables, text styles, components and the page frames.", "Open the file and check it's easy to edit."],
+        ["Wire up", FIGMA, "Connects menus, dropdowns, carousel slides and links so the prototype clicks like the site.", "Click through it in Present mode."],
+        ["Check", FIGMA, "Compares every frame with the live page and lists any difference left.", "Look at the comparisons before I hand it over."]
+      ] }
+    ];
+    var kitAt = 0, stepAt = 0;
+    var slot = function (name) { return run.querySelector("[data-run-" + name + "]"); };
+    var make = function (cls, text) {
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    var showStep = function (n) {
+      stepAt = n;
+      var steps = KITS[kitAt].steps, s = steps[n];
+      slot("steps").querySelectorAll("button").forEach(function (b, k) {
+        if (k === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      });
+      slot("command").textContent = s[1];
+      slot("claude").textContent = s[2];
+      slot("me").textContent = s[3];
+      slot("gate").hidden = !s[4];
+      slot("next").textContent = n === steps.length - 1 ? "Start again" : "Next step";
+    };
+    var showKit = function (n) {
+      kitAt = n;
+      slot("kits").querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", k === n); });
+      var list = slot("steps");
+      list.textContent = "";
+      KITS[n].steps.forEach(function (s, k) {
+        var item = document.createElement("li"), b = make("run_step");
+        [["run_step-number", String(k + 1)], ["run_step-name", s[0]]].forEach(function (part) {
+          var span = document.createElement("span");
+          span.className = part[0];
+          span.textContent = part[1];
+          b.appendChild(span);
+        });
+        b.addEventListener("click", function () { showStep(k); });
+        item.appendChild(b);
+        list.appendChild(item);
+      });
+      showStep(0);
+    };
+    KITS.forEach(function (kit, n) {
+      var b = make("shop_tab", kit.name);
+      b.addEventListener("click", function () { showKit(n); });
+      slot("kits").appendChild(b);
+    });
+    slot("next").addEventListener("click", function () { showStep((stepAt + 1) % KITS[kitAt].steps.length); });
+    showKit(0);
+    run.hidden = false;
+  }
 })();

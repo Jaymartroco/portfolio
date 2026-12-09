@@ -432,14 +432,92 @@
                   <p class="text-size-medium text-color-muted" data-anim="slide-up">Current client work, December 2026. Most of it is under NDA, so these are sectors, not names. Ask me on a call and I'll walk you through any of them.</p>
                 </div>
                 <div class="spacer-large"></div>
+                <!-- Shopify teaser. The demo shop is made up: nothing in it comes from the client. -->
+                <div class="shop_component" data-anim="slide-up">
+                  <div class="shop_content">
+                    <p class="now_status is-active"><span class="now_dot" aria-hidden="true"></span>Shopify, theme build</p>
+                    <div class="spacer-small"></div>
+                    <h3 class="heading-style-h3">Beauty and personal-care manufacturer</h3>
+                    <div class="spacer-xsmall"></div>
+                    <p class="text-color-muted">A store and a B2B services site in one, built from Figma. All 22 pages exist as an HTML prototype, now in client review. The homepage, header, cart drawer and footer are already an Online Store 2.0 theme.</p>
+                    <div class="spacer-small"></div>
+                    <dl class="shop_facts">
+                      <div><dt>Products loaded</dt><dd>59</dd></div>
+                      <div><dt>Smart collections</dt><dd>26</dd></div>
+                      <div><dt>Metafield definitions</dt><dd>18</dd></div>
+                    </dl>
+                    <div class="spacer-small"></div>
+                    <p class="text-size-small text-color-muted">The real store stays private until launch. The tea shop here is a made-up demo of the same kind of parts: variants, live price, cart and free-shipping bar. Try it.</p>
+                  </div>
+                  <div class="shop_demo" data-shop>
+                    <div class="shop_bar">
+                      <div class="shop_tabs" role="tablist" aria-label="Shopify demo">
+                        <button class="shop_tab" type="button" role="tab" id="shop-tab-store" aria-controls="shop-panel-store" aria-selected="true">Storefront</button>
+                        <button class="shop_tab" type="button" role="tab" id="shop-tab-code" aria-controls="shop-panel-code" aria-selected="false" tabindex="-1">Liquid</button>
+                      </div>
+                      <p class="shop_cart">Cart <span class="shop_count" data-shop-count>0</span></p>
+                    </div>
+                    <div class="shop_panel" role="tabpanel" id="shop-panel-store" aria-labelledby="shop-tab-store">
+                      <div class="shop_media" data-shop-media data-blend="Mint">
+                        <svg class="shop_tin" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+                          <ellipse cx="100" cy="222" rx="72" ry="9" fill="#000" opacity=".16"/>
+                          <rect x="38" y="52" width="124" height="168" rx="12" fill="currentColor"/>
+                          <rect x="38" y="52" width="22" height="168" rx="11" fill="#fff" opacity=".16"/>
+                          <rect x="32" y="26" width="136" height="36" rx="9" fill="#f3efe4"/>
+                          <rect x="32" y="52" width="136" height="10" rx="5" fill="#000" opacity=".1"/>
+                          <rect x="56" y="96" width="88" height="88" rx="6" fill="#f3efe4"/>
+                          <path d="M100 112c20 12 22 34 0 56-22-22-20-44 0-56Zm0 8v48" fill="none" stroke="#12261c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <form class="shop_form" data-shop-form>
+                        <div>
+                          <p class="shop_title">Loose-leaf tea tin</p>
+                          <p class="shop_price" aria-live="polite" data-shop-price>$12.00</p>
+                        </div>
+                        <fieldset class="shop_options">
+                          <legend>Blend</legend>
+                          <label><input type="radio" name="blend" value="Mint" checked><span>Mint</span></label>
+                          <label><input type="radio" name="blend" value="Rooibos"><span>Rooibos</span></label>
+                          <label><input type="radio" name="blend" value="Earl Grey"><span>Earl Grey</span></label>
+                        </fieldset>
+                        <fieldset class="shop_options">
+                          <legend>Size</legend>
+                          <label><input type="radio" name="size" value="50g" data-price="1200" checked><span>50g</span></label>
+                          <label><input type="radio" name="size" value="100g" data-price="2000"><span>100g</span></label>
+                          <label><input type="radio" name="size" value="250g" data-price="4200"><span>250g</span></label>
+                        </fieldset>
+                        <button class="button shop_add" type="submit">Add to cart</button>
+                        <div class="shop_ship">
+                          <p aria-live="polite" data-shop-ship>$60.00 away from free shipping</p>
+                          <div class="shop_track" aria-hidden="true"><span data-shop-fill></span></div>
+                        </div>
+                      </form>
+                    </div>
+                    <div class="shop_panel is-code" role="tabpanel" id="shop-panel-code" aria-labelledby="shop-tab-code" tabindex="0" hidden>
+<pre class="shop_code"><code>{%- liquid
+  assign goal = settings.free_shipping | times: 100
+  assign left = goal | minus: cart.total_price
+-%}
+
+{%- if goal &gt; 0 -%}
+  {%- assign pct = cart.total_price
+    | times: 100 | divided_by: goal
+    | at_most: 100 -%}
+  &lt;div class="ship" style="--fill: {{ pct }}%"&gt;
+    {%- if left &gt; 0 -%}
+      {{ left | money }} away from free shipping
+    {%- else -%}
+      Free shipping unlocked
+    {%- endif -%}
+  &lt;/div&gt;
+{%- endif -%}</code></pre>
+                      <p class="text-size-small text-color-muted">The free-shipping bar as a theme snippet. The store owner sets the goal in the theme editor.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="spacer-large"></div>
                 <div class="now_head" aria-hidden="true"><span>Client</span><span>Platform</span><span>What I'm doing</span><span>Status</span></div>
                 <ul class="now_list" role="list" data-anim="stagger">
-                  <li class="now_item">
-                    <h3 class="now_client">Supplement manufacturer</h3>
-                    <p class="now_platform">Shopify</p>
-                    <p class="now_desc">A full store from Figma: 22 pages built and reviewed as an HTML prototype first, then turned into an Online Store 2.0 theme. Products, collections, metafields, 14 content pages and a blog loaded into the store.</p>
-                    <p class="now_status is-active"><span class="now_dot" aria-hidden="true"></span>Theme build</p>
-                  </li>
                   <li class="now_item">
                     <h3 class="now_client">Quantum technology startup</h3>
                     <p class="now_platform">Webflow</p>
@@ -465,6 +543,18 @@
                     <p class="now_status is-active"><span class="now_dot" aria-hidden="true"></span>In build</p>
                   </li>
                   <li class="now_item">
+                    <h3 class="now_client">Venture capital firm</h3>
+                    <p class="now_platform">Webflow</p>
+                    <p class="now_desc">Rebuild of a live site with more than 400 pages. The plan keeps every URL, drops the heavy scripts and loading screen, and starts as an HTML prototype.</p>
+                    <p class="now_status is-review"><span class="now_dot" aria-hidden="true"></span>Planning</p>
+                  </li>
+                  <li class="now_item">
+                    <h3 class="now_client">SaaS growth consultancy</h3>
+                    <p class="now_platform">Webflow</p>
+                    <p class="now_desc">Client feedback rounds on the blog, contact page and footer: new header artwork, a contact page that fills very wide screens, and footer links that open the brand in AI assistants.</p>
+                    <p class="now_status is-review"><span class="now_dot" aria-hidden="true"></span>Client review</p>
+                  </li>
+                  <li class="now_item">
                     <h3 class="now_client">Industrial manufacturer</h3>
                     <p class="now_platform">Webflow</p>
                     <p class="now_desc">Design QA and cleanup: 47 hard-coded links became one Button component across 15 pages, 80 taglines unified on 28 pages, and share images added to every page.</p>
@@ -480,6 +570,12 @@
                     <h3 class="now_client">Entertainment brand and museum</h3>
                     <p class="now_platform">Webflow · live</p>
                     <p class="now_desc">Two high-traffic live sites: newsletter sign-up forms (Klaviyo), an FAQ CMS, and mobile form fixes, all changed safely on staging first.</p>
+                    <p class="now_status is-live"><span class="now_dot" aria-hidden="true"></span>Live, maintaining</p>
+                  </li>
+                  <li class="now_item">
+                    <h3 class="now_client">Spine surgery practice</h3>
+                    <p class="now_platform">Webflow · live</p>
+                    <p class="now_desc">Care for a live medical site: resources page updates, checked on staging before anything goes public.</p>
                     <p class="now_status is-live"><span class="now_dot" aria-hidden="true"></span>Live, maintaining</p>
                   </li>
                   <li class="now_item">
@@ -649,6 +745,41 @@
                   <div class="kits_card"><p class="kits_number">Kit 03</p><div class="spacer-xsmall"></div><h3 class="heading-style-h4">Any website to Figma</h3><div class="spacer-xsmall"></div><p class="text-size-small text-color-muted">Rebuilds a published website as an editable Figma file with variables, text styles, components and desktop and mobile frames. A link is enough, and it checks hidden content and every link against the live page.</p><div class="spacer-medium"></div><ul class="chip_list"><li class="chip_item">Figma MCP</li><li class="chip_item">Any live site</li><li class="chip_item">Variables</li><li class="chip_item">Components</li><li class="chip_item">Link checks</li></ul></div>
               </div>
               <div class="spacer-medium"></div>
+              <div class="craft_component" data-anim="slide-up">
+                <h3 class="heading-style-h3">I built websites by hand for 3+ years before I used AI.</h3>
+                <div class="craft_points">
+                  <p><strong>I don't depend on it.</strong> I can plan, build and fix a site without Claude. That's how I know when its work is wrong.</p>
+                  <p><strong>It makes me faster.</strong> Claude takes the repetitive work. I guide each step and check the result before you see it.</p>
+                  <p><strong>I keep the kits current.</strong> I update them with what each project teaches me, and as the platforms and web trends change.</p>
+                </div>
+              </div>
+              <div class="spacer-large"></div>
+              <!-- Kit walkthrough: steps come from KITS in main.js; hidden without JavaScript -->
+              <div class="run_component" data-run hidden>
+                <div class="run_top">
+                  <div>
+                    <h3 class="heading-style-h4">How a run works</h3>
+                    <p class="text-size-small text-color-muted">Pick a kit and walk through it, one step at a time.</p>
+                  </div>
+                  <div class="shop_tabs" role="group" aria-label="Choose a kit" data-run-kits></div>
+                </div>
+                <div class="run_body">
+                  <ol class="run_steps" role="list" data-run-steps></ol>
+                  <div class="run_panel">
+                    <div aria-live="polite">
+                      <p class="run_command" data-run-command></p>
+                      <div class="spacer-medium"></div>
+                      <dl class="run_roles">
+                        <div><dt>Claude Code does</dt><dd data-run-claude></dd></div>
+                        <div class="run_me"><dt>I do</dt><dd data-run-me></dd></div>
+                      </dl>
+                      <p class="run_gate" data-run-gate>Stops here until I say yes</p>
+                    </div>
+                    <button class="button is-secondary run_next" type="button" data-run-next>Next step</button>
+                  </div>
+                </div>
+              </div>
+              <div class="spacer-medium"></div>
               <p class="text-size-small text-color-muted" data-anim="slide-up">Want to see one run? I'll show you a kit working on a real build during a call.</p>
             </div>
           </div>
@@ -746,8 +877,8 @@
                       <p class="text-color-accent text-weight-medium">Webflow, Shopify, WordPress &amp; Wix</p>
                       <div class="spacer-small"></div>
                       <ul class="about_item-points">
-                        <li class="about_item-point">Deliver websites end to end from a Figma or HTML design: responsive build, CMS, interactions, SEO, QA and launch. Eight client sites in progress or live as of December 2026.</li>
-                        <li class="about_item-point">Building a 22-page Shopify store: every page prototyped in HTML and approved first, then converted to an Online Store 2.0 theme with products, collections and metafields.</li>
+                        <li class="about_item-point">Deliver websites end to end from a Figma or HTML design: responsive build, CMS, interactions, SEO, QA and launch. Eleven client sites in progress or live as of December 2026.</li>
+                        <li class="about_item-point">Building a 22-page Shopify store: every page prototyped in HTML for client review, then converted to an Online Store 2.0 theme with products, collections and metafields.</li>
                         <li class="about_item-point">Maintain high-traffic live sites safely on staging, including an entertainment brand, a museum and a mining company whose job openings now sync automatically into the CMS.</li>
                         <li class="about_item-point">Build CMS-driven sites with blogs, category filters, location pages, FAQs and data tables, plus custom features like an interactive pricing calculator.</li>
                         <li class="about_item-point">Created three Claude Code kits (design to Webflow, design to Shopify, and any website to Figma) that turn my process into rules, skills and scripts anyone can run. Used them to rebuild two live sites in Figma (39 and 21 pages).</li>
