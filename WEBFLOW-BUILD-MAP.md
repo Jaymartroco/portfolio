@@ -34,7 +34,7 @@ After the variables exist, replace the names in Part 5 with the ones Webflow gen
 | Typography | Archivo (headings, body), IBM Plex Mono (code). Archivo needs its width axis: upload the variable font |
 | Spacing & Sizing | Containers 80 / 64 / 48rem; padding aliases to Size |
 | UI Styles | Radius Large 20px, Medium 12px, Small 6px, Tiny 4px, Full; divider 1px |
-| Primitives | Rust, evergreen, teal, tea colours, opacities |
+| Primitives | Polar Night, Frost White, Aurora Green, tea colours, opacities |
 | Color Scheme 1 | Base mode Dark, second mode Light |
 
 Different from the kit defaults, on purpose:
@@ -129,6 +129,6 @@ Don't copy the reveal block from `main.js`. It only stands in for these.
 
 | File | Use |
 |---|---|
-| `assets/img/favicon.svg`, `assets/img/brand/logo-mark.svg` | Rust tile, white J, teal dot |
+| `assets/img/favicon.svg`, `assets/img/brand/logo-mark.svg` | Polar Night tile, Frost White J, Aurora Green dot |
 | `brand/logo-mark-dark.svg`, `brand/logo-mark-mono.svg` | Evergreen tile; one colour |
 | `brand/logo-lockup-light.svg`, `brand/logo-lockup-dark.svg` | Mark and name, for light and dark backgrounds. Outline the text before print |

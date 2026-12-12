@@ -171,7 +171,7 @@
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
     if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
-    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#0b1c14" : "#eef5f4");
+    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#0b1426" : "#eef2f6");
   }
   applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
   if (themeBtn) {
@@ -321,25 +321,25 @@
     var FIGMA = "/webflow-to-figma";
     var KITS = [
       { name: "Webflow", steps: [
-        ["Start", "/01-webflow-start", "Checks the connections, reads what the new site already contains and sets up the project notes.", "Say if it's a new build or an existing site, and share the design."],
+        ["Start", "/01-webflow-start", "Checks the connections and tools, reads what the site already contains and sets up the project notes.", "Say if it's a new build or an existing site, and share the design."],
         ["Plan", "/02-webflow-plan", "Reads every page of the design once, then lists the repeated sections, sizes, colours, components and CMS.", "Read the plan and change what I'd do differently.", 1],
         ["Build", "/03-webflow-build", "Builds the component library first, then the desktop pages from it, and compares each one with the design.", "Look at every page on staging."],
         ["CMS", "/04-webflow-cms", "Creates the collections, template pages and lists, then tests adding, editing and hiding an item.", "Check it makes sense for the person who'll edit it."],
         ["Responsive", "/05-webflow-responsive", "Fits every page to tablet and mobile with no sideways scroll and working menus.", "Try it on a real phone."],
-        ["Motion", "/06-webflow-interactions", "Adds hovers, scroll reveals, tabs and accordions, with a calm version for people who turn motion off.", "Judge the timing. That part is taste."],
+        ["Motion", "/06-webflow-interactions", "Suggests hovers, scroll reveals, tabs and accordions from the interaction library, with a calm version for people who turn motion off.", "Judge the timing. That part is taste."],
         ["SEO", "/07-webflow-seo", "Drafts titles, descriptions, share images and structured data, and plans redirects from the old site.", "Edit the wording, then let it apply them.", 1],
-        ["Audit", "/08-webflow-audit", "Checks staging against one checklist and writes a report, worst problems first. It changes nothing.", "Choose what gets fixed.", 1],
-        ["Launch", "/09-webflow-launch", "Goes through redirects, sitemap, 404 page, analytics and leftover test data.", "Give the go-ahead. It never publishes to a live domain on its own.", 1]
+        ["Audit", "/08-webflow-audit", "Runs the page, contrast and motion checks on staging and writes one report, worst problems first, with the safe fixes marked. It changes nothing.", "Choose what gets fixed.", 1],
+        ["Launch", "/09-webflow-launch", "Goes through redirects, sitemap, 404 page, analytics and leftover test data, and lists any untested rule the site used.", "Give the go-ahead. It never publishes to a live domain on its own.", 1]
       ] },
       { name: "Shopify", steps: [
         ["Start", "/01-shopify-start", "Checks the store and the tools, then sets up the project notes and prototype folders.", "Say if it's a new build or an existing store, and sign in myself."],
         ["Plan", "/02-shopify-plan", "Matches each design page to a Shopify template and plans sections, theme settings, products and metafields.", "Read the plan and change what I'd do differently.", 1],
         ["Prototype", "/03-shopify-html", "Builds each page in plain HTML with sample products, real states like sold out, and checks at nine widths.", "Click through it like a shopper would."],
         ["Review", "/04-shopify-review", "Checks each page against the design and reports what's off. No page becomes theme code without approval.", "Approve pages one by one, or send them back.", 1],
-        ["Theme", "/05-shopify-theme", "Turns approved pages into Online Store 2.0 sections and puts them on a hidden preview theme.", "Compare the preview with the prototype."],
-        ["Store data", "/06-shopify-store", "Loads products, collections, menus, pages and metafields. Orders, customers and payments stay untouched.", "Check the data against the client's files."],
+        ["Theme", "/05-shopify-theme", "Turns approved pages into Online Store 2.0 sections on a hidden preview theme, naming the store and the files on every push.", "Compare the preview with the prototype."],
+        ["Store data", "/06-shopify-store", "Loads products, collections, menus, pages and metafields; on a live store they stay drafts until launch. Orders, customers and payments stay untouched.", "Check the data against the client's files."],
         ["SEO", "/07-shopify-seo", "Drafts titles, descriptions and structured data, and maps the old store's links to the new ones.", "Edit the wording, then let it apply them.", 1],
-        ["Audit", "/08-shopify-audit", "Tests the shopping flow up to checkout, the theme editor, speed and accessibility, then writes a report.", "Choose what gets fixed.", 1],
+        ["Audit", "/08-shopify-audit", "Tests the shopping flow up to checkout, the theme editor, speed and accessibility, then writes a report with the safe fixes marked.", "Choose what gets fixed.", 1],
         ["Launch", "/09-shopify-launch", "Goes through the last checks and lists what only the owner can do, like payments and the domain.", "Give the go-ahead. It never publishes a theme on its own.", 1]
       ] },
       { name: "Figma", steps: [
